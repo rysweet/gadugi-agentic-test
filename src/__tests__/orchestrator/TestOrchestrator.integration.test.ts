@@ -217,6 +217,15 @@ describe('TestOrchestrator constructor', () => {
 
     expect(APIAgent).toHaveBeenCalled();
   });
+
+  it('gives the router no retries when execution.maxRetries is 0 (issue #210)', () => {
+    const { ScenarioRouter } = jest.requireMock('../../orchestrator/ScenarioRouter');
+    const config = makeMinimalConfig();
+
+    new TestOrchestrator({ ...config, execution: { ...config.execution, maxRetries: 0 } } as any);
+
+    expect(ScenarioRouter).toHaveBeenCalledWith(expect.objectContaining({ retryCount: 0 }));
+  });
 });
 
 // ---------------------------------------------------------------------------

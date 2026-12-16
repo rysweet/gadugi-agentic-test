@@ -36,7 +36,8 @@ export declare class CLIAgent extends BaseAgent {
     cleanup(): Promise<void>;
     private getAllOutput;
     private handleExecuteAction;
-    private withScenarioWorkingDirectory;
+    /** Add the scenario's working directory and retries to a command's options. */
+    private withScenarioOptions;
     private resolveScenarioWorkingDirectory;
     private isCommandCapableScenarioAgent;
     private getAgentLabel;

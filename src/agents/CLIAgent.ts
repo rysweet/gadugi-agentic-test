@@ -27,6 +27,7 @@ import { CLIAgentConfig, CLIProcessInfo, ExecutionContext, StreamData, DEFAULT_C
 import { CLICommandRunner } from './cli/CLICommandRunner';
 import { CLIOutputParser } from './cli/CLIOutputParser';
 import { BaseAgent, ExecutionContext as AgentExecutionContext } from './BaseAgent';
+import { requireValidation } from './validationStep';
 
 export type { CLIAgentConfig, CLIProcessInfo, ExecutionContext, StreamData };
 
@@ -97,16 +98,18 @@ export class CLIAgent extends BaseAgent {
         result = await this.handleExecuteAction(step, scenario);
       } else if (action === 'execute_with_input') {
         const parts = step.target.split(' ');
-        result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioWorkingDirectory({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
+        result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
       } else if (action === 'wait_for_output') {
         result = await this.parser.waitForOutput(step.target, () => this.getAllOutput(), step.timeout || this.config.defaultTimeout);
       } else if (action === 'validate_output') {
-        result = await this.parser.validateOutput(
-          this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer()),
-          step.expected || step.value
-        );
+        const expected = step.expected || step.value;
+        const output = this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer());
+        result = requireValidation(step.action, await this.parser.validateOutput(output, expected), expected, output);
       } else if (action === 'validate_exit_code') {
-        result = this.parser.validateExitCode(this.runner.getCommandHistory(), parseInt(step.expected || step.value || '0'));
+        const history = this.runner.getCommandHistory();
+        const expected = parseInt(step.expected || step.value || '0');
+        result = requireValidation(step.action, this.parser.validateExitCode(history, expected), expected,
+          history[history.length - 1]?.exitCode);
       } else if (action === 'capture_output') {
         result = this.parser.captureOutput(this.runner.getOutputBuffer());
       } else if (action === 'kill' || action === 'kill_process') {
@@ -164,23 +167,29 @@ export class CLIAgent extends BaseAgent {
     const options: Partial<ExecutionContext> = {};
     if (step.timeout) options.timeout = step.timeout;
     if (step.value) { try { options.env = JSON.parse(step.value); } catch { options.input = step.value; } }
-    return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioWorkingDirectory(options, scenario));
+    return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario));
   }
 
-  private withScenarioWorkingDirectory(
+  /** Add the scenario's working directory and retries to a command's options. */
+  private withScenarioOptions(
     options: Partial<ExecutionContext>,
     scenario?: OrchestratorScenario
   ): Partial<ExecutionContext> {
-    if (options.cwd !== undefined || scenario === undefined) {
+    if (scenario === undefined) {
       return options;
     }
 
-    const scenarioWorkingDirectory = this.resolveScenarioWorkingDirectory(scenario);
-    if (scenarioWorkingDirectory === undefined) {
-      return options;
+    const scenarioOptions: Partial<ExecutionContext> = { ...options };
+    if (scenario.retries !== undefined) {
+      scenarioOptions.retries = scenario.retries;
     }
-
-    return { ...options, cwd: scenarioWorkingDirectory };
+    if (options.cwd === undefined) {
+      const scenarioWorkingDirectory = this.resolveScenarioWorkingDirectory(scenario);
+      if (scenarioWorkingDirectory !== undefined) {
+        scenarioOptions.cwd = scenarioWorkingDirectory;
+      }
+    }
+    return scenarioOptions;
   }
 
   private resolveScenarioWorkingDirectory(scenario: OrchestratorScenario): string | undefined {

@@ -124,7 +124,7 @@ export class TestOrchestrator extends EventEmitter {
       agentRegistry,
       maxParallel: config.execution?.maxParallel || 3,
       failFast: config.execution?.continueOnFailure === false,
-      retryCount: config.execution?.maxRetries || 2,
+      retryCount: config.execution?.maxRetries ?? 2,
       abortController: this.abortController
     });
 

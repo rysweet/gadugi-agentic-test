@@ -51,7 +51,12 @@ function adaptScenarioToComplex(simple) {
         enabled: true,
         ...(agents !== undefined ? { agents } : {}),
         ...(cleanup !== undefined ? { cleanup } : {}),
+        ...(isRetryCount(simple.config?.retries) ? { retries: simple.config.retries } : {}),
     };
+}
+/** A retry count is a whole number, 0 or more. Any other value keeps the default. */
+function isRetryCount(value) {
+    return Number.isInteger(value) && value >= 0;
 }
 function adaptAgentToOrchestrator(agent) {
     const source = agent;

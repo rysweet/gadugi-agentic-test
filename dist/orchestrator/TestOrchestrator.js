@@ -104,7 +104,7 @@ class TestOrchestrator extends events_1.EventEmitter {
             agentRegistry,
             maxParallel: config.execution?.maxParallel || 3,
             failFast: config.execution?.continueOnFailure === false,
-            retryCount: config.execution?.maxRetries || 2,
+            retryCount: config.execution?.maxRetries ?? 2,
             abortController: this.abortController
         });
         this.router.onResult = (result) => {

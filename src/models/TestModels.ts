@@ -133,6 +133,8 @@ export interface OrchestratorScenario {
   environment?: Record<string, string>;
   /** Cleanup steps to run after test completion */
   cleanup?: OrchestratorStep[];
+  /** Retries after a failed attempt, from the scenario's `config.retries`; 0 means one attempt */
+  retries?: number;
 }
 
 /**

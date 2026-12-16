@@ -251,6 +251,16 @@ describe('WebSocketStepExecutor — validate_message action', () => {
     await executor.executeStep(step('validate_message', '', '{"code":200}'), 0);
     expect(handlerMock.validateMessage).toHaveBeenCalledWith('{"code":200}');
   });
+
+  it('fails the step when the message does not match (issue #210)', async () => {
+    const { executor, handlerMock } = makeExecutor();
+    (handlerMock.validateMessage as jest.Mock).mockResolvedValue(false);
+    const result = await executor.executeStep(
+      step('validate_message', '', undefined, { expected: '{"status":"ok"}' }),
+      0
+    );
+    expect(result.status).toBe(TestStatus.FAILED);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -258,11 +268,10 @@ describe('WebSocketStepExecutor — validate_message action', () => {
 // ---------------------------------------------------------------------------
 
 describe('WebSocketStepExecutor — validate_connection action', () => {
-  it('returns false when not connected', async () => {
+  it('fails the step when not connected (issue #210)', async () => {
     const { executor } = makeExecutor();
     const result = await executor.executeStep(step('validate_connection'), 0);
-    expect(result.status).toBe(TestStatus.PASSED);
-    expect(result.actualResult).toBe('false');
+    expect(result.status).toBe(TestStatus.FAILED);
   });
 
   it('returns true when connected', async () => {

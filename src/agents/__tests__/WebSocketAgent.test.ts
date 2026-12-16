@@ -337,12 +337,11 @@ describe('WebSocketStepExecutor', () => {
     expect(result.error).toContain('Unsupported WebSocket action');
   });
 
-  it('executes validate_connection step (not connected = false)', async () => {
+  it('fails a validate_connection step when not connected (issue #210)', async () => {
     const { executor } = makeExecutor();
     const step = { action: 'validate_connection', target: '', value: undefined } as any;
     const result = await executor.executeStep(step, 0);
-    expect(result.status).toBe(TestStatus.PASSED);
-    expect(result.actualResult).toBe('false');
+    expect(result.status).toBe(TestStatus.FAILED);
   });
 
   it('executes set_auth step', async () => {

@@ -56,6 +56,7 @@ const types_1 = require("./cli/types");
 const CLICommandRunner_1 = require("./cli/CLICommandRunner");
 const CLIOutputParser_1 = require("./cli/CLIOutputParser");
 const BaseAgent_1 = require("./BaseAgent");
+const validationStep_1 = require("./validationStep");
 const COMMAND_ACTIONS = new Set(['execute', 'run', 'command', 'execute_command']);
 const COMMAND_CAPABLE_AGENT_TYPES = new Set(['cli', 'system']);
 class CLIAgent extends BaseAgent_1.BaseAgent {
@@ -111,16 +112,20 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
             }
             else if (action === 'execute_with_input') {
                 const parts = step.target.split(' ');
-                result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioWorkingDirectory({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
+                result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
             }
             else if (action === 'wait_for_output') {
                 result = await this.parser.waitForOutput(step.target, () => this.getAllOutput(), step.timeout || this.config.defaultTimeout);
             }
             else if (action === 'validate_output') {
-                result = await this.parser.validateOutput(this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer()), step.expected || step.value);
+                const expected = step.expected || step.value;
+                const output = this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer());
+                result = (0, validationStep_1.requireValidation)(step.action, await this.parser.validateOutput(output, expected), expected, output);
             }
             else if (action === 'validate_exit_code') {
-                result = this.parser.validateExitCode(this.runner.getCommandHistory(), parseInt(step.expected || step.value || '0'));
+                const history = this.runner.getCommandHistory();
+                const expected = parseInt(step.expected || step.value || '0');
+                result = (0, validationStep_1.requireValidation)(step.action, this.parser.validateExitCode(history, expected), expected, history[history.length - 1]?.exitCode);
             }
             else if (action === 'capture_output') {
                 result = this.parser.captureOutput(this.runner.getOutputBuffer());
@@ -194,17 +199,24 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
                 options.input = step.value;
             }
         }
-        return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioWorkingDirectory(options, scenario));
+        return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario));
     }
-    withScenarioWorkingDirectory(options, scenario) {
-        if (options.cwd !== undefined || scenario === undefined) {
+    /** Add the scenario's working directory and retries to a command's options. */
+    withScenarioOptions(options, scenario) {
+        if (scenario === undefined) {
             return options;
         }
-        const scenarioWorkingDirectory = this.resolveScenarioWorkingDirectory(scenario);
-        if (scenarioWorkingDirectory === undefined) {
-            return options;
+        const scenarioOptions = { ...options };
+        if (scenario.retries !== undefined) {
+            scenarioOptions.retries = scenario.retries;
         }
-        return { ...options, cwd: scenarioWorkingDirectory };
+        if (options.cwd === undefined) {
+            const scenarioWorkingDirectory = this.resolveScenarioWorkingDirectory(scenario);
+            if (scenarioWorkingDirectory !== undefined) {
+                scenarioOptions.cwd = scenarioWorkingDirectory;
+            }
+        }
+        return scenarioOptions;
     }
     resolveScenarioWorkingDirectory(scenario) {
         if (!scenario.agents || scenario.agents.length === 0) {

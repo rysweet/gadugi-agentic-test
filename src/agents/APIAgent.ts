@@ -14,6 +14,7 @@ import { TestStep, TestStatus, StepResult, OrchestratorScenario } from '../model
 import { createLogger } from '../utils/logger';
 import { delay } from '../utils/async';
 import { BaseAgent, ExecutionContext } from './BaseAgent';
+import { requireValidation } from './validationStep';
 import {
   APIAgentConfig, HTTPMethod, AuthConfig, RequestInterceptor, ResponseInterceptor,
   SchemaValidation, PerformanceMeasurement, RetryConfig, APIRequest, APIResponse,
@@ -109,13 +110,21 @@ export class APIAgent extends BaseAgent {
       } else if (action === 'options') {
         result = await this.executor.makeRequest('OPTIONS', step.target, undefined, getHeaders(), timeoutOpts);
       } else if (action === 'validate_response') {
-        result = this.validator.validateResponse(this.executor.getLatestResponse(), step.expected || step.value || '');
+        const latest = this.executor.getLatestResponse();
+        const expected = step.expected || step.value || '';
+        result = requireValidation(step.action, this.validator.validateResponse(latest, expected), expected, latest?.data);
       } else if (action === 'validate_status') {
-        result = this.validator.validateStatus(this.executor.getLatestResponse(), parseInt(step.expected || step.value || '200'));
+        const latest = this.executor.getLatestResponse();
+        const expected = parseInt(step.expected || step.value || '200');
+        result = requireValidation(step.action, this.validator.validateStatus(latest, expected), expected, latest?.status);
       } else if (action === 'validate_headers') {
-        result = this.validator.validateHeaders(this.executor.getLatestResponse(), step.expected || step.value || '');
+        const latest = this.executor.getLatestResponse();
+        const expected = step.expected || step.value || '';
+        result = requireValidation(step.action, this.validator.validateHeaders(latest, expected), expected, latest?.headers);
       } else if (action === 'validate_schema') {
-        result = this.validator.validateResponseSchema(step.expected || step.value || '');
+        const data = this.executor.getLatestResponse()?.data;
+        const schema = step.expected || step.value || '';
+        result = requireValidation(step.action, this.validator.validateResponseSchema(schema, data), schema, data);
       } else if (action === 'set_header') {
         this.setDefaultHeader(step.target, step.value || ''); result = true;
       } else if (action === 'set_auth') {

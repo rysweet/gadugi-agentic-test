@@ -315,4 +315,17 @@ describe('ScenarioRouter.route()', () => {
     expect(result.status).toBe(TestStatus.FAILED);
     expect(result.error).toContain('process crashed');
   });
+
+  it('executeSingle makes one attempt when the scenario sets retries: 0 (issue #210)', async () => {
+    const execute = jest.fn().mockRejectedValue(new Error('process crashed'));
+    const { router, cli } = makeRouter({ cliExecute: execute, retryCount: 2 });
+
+    const result = await router.executeSingle(
+      { ...makeScenario('no-retries', TestInterface.CLI), retries: 0 },
+      cli as any
+    );
+
+    expect(execute).toHaveBeenCalledTimes(1);
+    expect(result.status).toBe(TestStatus.FAILED);
+  });
 });

@@ -44,7 +44,7 @@ export class CLICommandRunner {
     this.logger.commandExecution(command, context.cwd);
     const startTime = Date.now();
     let attempt = 0;
-    const maxAttempts = this.config.retryConfig.maxRetries + 1;
+    const maxAttempts = (context.retries ?? this.config.retryConfig.maxRetries) + 1;
     while (attempt < maxAttempts) {
       try {
         const result = await this.spawnProcess(context);

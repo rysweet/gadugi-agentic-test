@@ -16,6 +16,7 @@
 import { EventEmitter } from 'events';
 import { IAgent, AgentType } from './index';
 import { OrchestratorScenario, TestStatus, StepResult, TestStep } from '../models/TestModels';
+import { isValidationAction } from './validationStep';
 
 /**
  * Timing and status snapshot passed to `buildResult()`.
@@ -107,7 +108,9 @@ export abstract class BaseAgent extends EventEmitter implements IAgent {
 
   /**
    * Execute all steps of `scenario` in order.
-   * Stops at the first FAILED or ERROR step.
+   * Stops at the first FAILED or ERROR step, except that a failed validate_*
+   * step lets the later steps run, so each false check is reported (#210).
+   * The scenario takes the status and error of its first failed step.
    * Delegates environment setup to `applyEnvironment()` and result
    * construction to `buildResult()`.
    */
@@ -126,15 +129,20 @@ export abstract class BaseAgent extends EventEmitter implements IAgent {
     try {
       const stepResults: StepResult[] = [];
       for (let i = 0; i < scenario.steps.length; i++) {
-        const stepResult = await this.executeStep(scenario.steps[i], i, scenario);
+        const step = scenario.steps[i];
+        const stepResult = await this.executeStep(step, i, scenario);
         stepResults.push(stepResult);
         if (
           stepResult.status === TestStatus.FAILED ||
           stepResult.status === TestStatus.ERROR
         ) {
-          status = stepResult.status;
-          error = stepResult.error;
-          break;
+          if (status === TestStatus.PASSED) {
+            status = stepResult.status;
+            error = stepResult.error;
+          }
+          if (!isValidationAction(step.action)) {
+            break;
+          }
         }
       }
 
