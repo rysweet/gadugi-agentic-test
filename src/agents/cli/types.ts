@@ -76,6 +76,8 @@ export interface ExecutionContext {
   input?: string;
   /** Expected exit codes (default: [0]) */
   expectedExitCodes?: number[];
+  /** Retries after a failed attempt; overrides retryConfig.maxRetries, and 0 means one attempt */
+  retries?: number;
 }
 
 /**

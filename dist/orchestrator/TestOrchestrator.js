@@ -66,7 +66,7 @@ class TestOrchestrator extends events_1.EventEmitter {
         this.failures = [];
         this.config = config;
         this.abortController = new AbortController();
-        const cliAgent = new CLIAgent_1.CLIAgent(config.cli);
+        const cliAgent = new CLIAgent_1.CLIAgent((0, agentAdapters_1.adaptCLIConfig)(config));
         const tuiAgent = new TUIAgent_1.TUIAgent((0, agentAdapters_1.adaptTUIConfig)(config.tui));
         const uiAgent = config.ui?.browser
             ? new ElectronUIAgent_1.ElectronUIAgent((0, agentAdapters_1.adaptUIConfig)(config.ui))
@@ -104,7 +104,7 @@ class TestOrchestrator extends events_1.EventEmitter {
             agentRegistry,
             maxParallel: config.execution?.maxParallel || 3,
             failFast: config.execution?.continueOnFailure === false,
-            retryCount: config.execution?.maxRetries || 2,
+            retryCount: config.execution?.maxRetries ?? 2,
             abortController: this.abortController
         });
         this.router.onResult = (result) => {

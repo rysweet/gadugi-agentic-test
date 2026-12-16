@@ -191,15 +191,19 @@ export class ScenarioRouter {
   async executeSingle(scenario: OrchestratorScenario, agent: IAgent): Promise<TestResult> {
     logger.info(`Executing scenario: ${scenario.id} - ${scenario.name}`);
     const startTime = Date.now();
+    const retryCount = scenario.retries ?? this.retryCount;
+    // continueOnFailure: false (failFast) also stops a scenario's later steps,
+    // other than validate_* checks, after a failed step.
+    const toRun = this.failFast ? { ...scenario, continueOnFailure: false } : scenario;
     let attempt = 0;
 
-    while (attempt <= this.retryCount) {
+    while (attempt <= retryCount) {
       try {
-        const result = await agent.execute(scenario) as Record<string, unknown>;
+        const result = await agent.execute(toRun) as Record<string, unknown>;
         return { ...result, scenarioId: scenario.id, duration: Date.now() - startTime } as TestResult;
       } catch (error) {
         logger.error(`Scenario ${scenario.id} failed (attempt ${attempt + 1}):`, error);
-        if (attempt < this.retryCount) {
+        if (attempt < retryCount) {
           attempt++;
           await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
           continue;

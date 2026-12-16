@@ -7,6 +7,7 @@
 
 import { TestStep, TestStatus, StepResult } from '../../models/TestModels';
 import { delay } from '../../utils/async';
+import { requireValidation } from '../validationStep';
 import { ConnectionState } from './types';
 import type { ManagerOptions, SocketOptions } from 'socket.io-client';
 import { WebSocketConnection } from './WebSocketConnection';
@@ -63,14 +64,16 @@ export class WebSocketStepExecutor {
 
       case 'validate_message': {
         const expected = step.expected || step.value || '';
-        return this.messageHandler.validateMessage(expected);
+        return requireValidation(step.action, await this.messageHandler.validateMessage(expected), expected,
+          this.messageHandler.getLatestMessage()?.data);
       }
 
-      case 'validate_connection':
-        return (
-          this.connection.isConnected() &&
-          this.connection.getConnectionState() === ConnectionState.CONNECTED
-        );
+      case 'validate_connection': {
+        const state = this.connection.getConnectionState();
+        return requireValidation(step.action,
+          this.connection.isConnected() && state === ConnectionState.CONNECTED,
+          ConnectionState.CONNECTED, state);
+      }
 
       case 'add_listener':
         this.messageHandler.addEventListener(step.target, step.value);

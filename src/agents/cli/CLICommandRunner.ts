@@ -6,11 +6,18 @@
  */
 
 import { spawn, exec, ChildProcess, SpawnOptions, ExecOptions } from 'child_process';
-import { CommandResult } from '../../models/TestModels';
+import { CommandAttempt, CommandResult } from '../../models/TestModels';
 import { TestLogger } from '../../utils/logger';
 import { delay } from '../../utils/async';
 import { generateId } from '../../utils/ids';
 import { CLIAgentConfig, CLIProcessInfo, ExecutionContext, StreamData } from './types';
+
+/** A command that exited with a code it was not expected to; `result` is what it returned. */
+class CommandExitError extends Error {
+  constructor(message: string, readonly result: CommandResult) {
+    super(message);
+  }
+}
 
 export class CLICommandRunner {
   private config: Required<CLIAgentConfig>;
@@ -32,7 +39,14 @@ export class CLICommandRunner {
     }
   }
 
-  async executeCommand(command: string, args: string[] = [], options: Partial<ExecutionContext> = {}): Promise<CommandResult> {
+  /**
+   * Run a command, retrying a failed attempt up to `options.retries` times
+   * (default `retryConfig.maxRetries`). `attempts` receives each attempt's
+   * exit code, stdout and stderr, in order. The command history records the
+   * last attempt.
+   */
+  async executeCommand(command: string, args: string[] = [], options: Partial<ExecutionContext> = {},
+    attempts: CommandAttempt[] = []): Promise<CommandResult> {
     const context: ExecutionContext = {
       command, args,
       cwd: options.cwd || this.config.workingDirectory,
@@ -44,23 +58,27 @@ export class CLICommandRunner {
     this.logger.commandExecution(command, context.cwd);
     const startTime = Date.now();
     let attempt = 0;
-    const maxAttempts = this.config.retryConfig.maxRetries + 1;
+    const maxAttempts = (context.retries ?? this.config.retryConfig.maxRetries) + 1;
     while (attempt < maxAttempts) {
       try {
         const result = await this.spawnProcess(context);
+        attempts.push(this.toAttempt(result));
         this.logger.commandComplete(command, result.exitCode, Date.now() - startTime);
         this.commandHistory.push(result);
         return result;
       } catch (error: unknown) {
         attempt++;
         const message = error instanceof Error ? error.message : String(error);
+        // A command that exited carries its real result; one that timed out or
+        // could not start has no exit code, so it is recorded as -1.
+        const failedResult: CommandResult = error instanceof CommandExitError ? error.result : {
+          command: `${command} ${args.join(' ')}`.trim(), exitCode: -1, stdout: '',
+          stderr: message || 'Unknown error', duration: Date.now() - startTime,
+          ...(context.cwd !== undefined ? { workingDirectory: context.cwd } : {}),
+          ...(context.env !== undefined ? { environment: context.env } : {}),
+        };
+        attempts.push(this.toAttempt(failedResult));
         if (attempt >= maxAttempts) {
-          const failedResult: CommandResult = {
-            command: `${command} ${args.join(' ')}`.trim(), exitCode: -1, stdout: '',
-            stderr: message || 'Unknown error', duration: Date.now() - startTime,
-            ...(context.cwd !== undefined ? { workingDirectory: context.cwd } : {}),
-            ...(context.env !== undefined ? { environment: context.env } : {}),
-          };
           this.commandHistory.push(failedResult);
           throw error;
         }
@@ -120,6 +138,12 @@ export class CLICommandRunner {
   // Private implementation
   // -------------------------------------------------------------------------
 
+  /** An attempt's exit code and output, cut at maxBufferSize as exec mode cuts command output. */
+  private toAttempt(result: CommandResult): CommandAttempt {
+    const limit = this.config.maxBufferSize;
+    return { exitCode: result.exitCode, stdout: result.stdout.slice(0, limit), stderr: result.stderr.slice(0, limit) };
+  }
+
   private async spawnProcess(context: ExecutionContext): Promise<CommandResult> {
     const fullCommand = `${context.command} ${context.args.join(' ')}`.trim();
     const processId = generateId();
@@ -150,7 +174,7 @@ export class CLICommandRunner {
             ...(context.env !== undefined ? { environment: context.env } : {}),
           };
           if (context.expectedExitCodes!.includes(exitCode)) resolve(result);
-          else reject(new Error(`Command failed with exit code ${exitCode}: ${stderrStr || error?.message}`));
+          else reject(new CommandExitError(`Command failed with exit code ${exitCode}: ${stderrStr || error?.message}`, result));
         });
       } else {
         const spawnOptions: SpawnOptions = {
@@ -185,7 +209,7 @@ export class CLICommandRunner {
             ...(context.env !== undefined ? { environment: context.env } : {}),
           };
           if (context.expectedExitCodes!.includes(exitCode)) resolve(result);
-          else reject(new Error(`Command failed with exit code ${exitCode}: ${stderr}`));
+          else reject(new CommandExitError(`Command failed with exit code ${exitCode}: ${stderr}`, result));
         });
         childProcess.on('error', (error: Error) => {
           clearTimeout(timeoutHandle);

@@ -231,6 +231,13 @@ describe('APIAgent.executeStep()', () => {
     );
   });
 
+  it('fails a validate_status step whose status does not match (issue #210)', async () => {
+    mockValidatorInstance.validateStatus.mockReturnValueOnce(false);
+    const result = await agent.executeStep(makeStep('validate_status', '', '201'), 0);
+
+    expect(result.status).toBe(TestStatus.FAILED);
+  });
+
   it('validate_headers calls validator.validateHeaders', async () => {
     const result = await agent.executeStep(makeStep('validate_headers', '', 'Content-Type:json'), 0);
 

@@ -6,11 +6,25 @@
  * its LOC.
  */
 
-import { UIConfig, PriorityConfig } from '../models/Config';
+import { UIConfig, PriorityConfig, TestConfig } from '../models/Config';
 import { TUIConfig } from '../models/TUIModels';
 import { TUIAgentConfig } from '../agents/TUIAgent';
 import { ElectronUIAgentConfig } from '../agents/ElectronUIAgent';
 import { PriorityAgentConfig } from '../agents/PriorityAgent';
+import { CLIAgentConfig, DEFAULT_CLI_CONFIG } from '../agents/cli/types';
+
+/**
+ * The CLI agent's config, with its command retries from `cli.maxRetries`,
+ * else `execution.maxRetries`, else the agent's default. A scenario's own
+ * `retries` overrides all three. 0 means one attempt.
+ */
+export function adaptCLIConfig(config: TestConfig): CLIAgentConfig {
+  const maxRetries = config.cli?.maxRetries ?? config.execution?.maxRetries;
+  if (maxRetries === undefined) {
+    return config.cli;
+  }
+  return { ...config.cli, retryConfig: { ...DEFAULT_CLI_CONFIG.retryConfig, maxRetries } };
+}
 
 export function adaptTUIConfig(config: TUIConfig): TUIAgentConfig {
   return {

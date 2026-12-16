@@ -125,6 +125,14 @@ export interface OrchestratorScenario {
     environment?: Record<string, string>;
     /** Cleanup steps to run after test completion */
     cleanup?: OrchestratorStep[];
+    /** Retries after a failed attempt, from the scenario's `config.retries`; 0 means one attempt */
+    retries?: number;
+    /**
+     * false (from execution.continueOnFailure) means that after a failed step
+     * only later validate_* checks run. Otherwise a failed validate_* check lets
+     * every later step run, and any other failed step lets only the checks run.
+     */
+    continueOnFailure?: boolean;
 }
 /**
  * Result of executing a test scenario
@@ -169,6 +177,19 @@ export interface StepResult {
     actualResult?: string;
     /** Screenshot taken during this step */
     screenshot?: string;
+    /** Each attempt of a command that was retried, in order; present only when it ran more than once */
+    attempts?: CommandAttempt[];
+}
+/**
+ * One attempt of a command. stdout and stderr are cut at the CLI agent's maxBufferSize.
+ */
+export interface CommandAttempt {
+    /** Exit code, or -1 when the command did not exit (a timeout or a failure to start) */
+    exitCode: number;
+    /** Standard output */
+    stdout: string;
+    /** Standard error */
+    stderr: string;
 }
 /**
  * Detailed test failure information

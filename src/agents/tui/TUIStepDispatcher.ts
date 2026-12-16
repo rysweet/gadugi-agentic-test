@@ -9,6 +9,7 @@
 import { TestStep, TestStatus, StepResult } from '../../models/TestModels';
 import { TestLogger } from '../../utils/logger';
 import { delay } from '../../utils/async';
+import { requireValidation, numberAsText } from '../validationStep';
 import { ColorInfo, InputSimulation, MenuNavigation, TerminalOutput } from './types';
 
 /**
@@ -93,8 +94,12 @@ async function executeAction(step: TestStep, deps: StepDispatcherDeps): Promise<
       const path = step.value ? step.value.split(',').map((s: string) => s.trim()) : [];
       return deps.navigateMenu(getSessionId(), path);
     }
-    case 'validate_output':
-      return deps.validateOutput(getSessionId(), step.expected || step.value);
+    case 'validate_output': {
+      const sessionId = getSessionId();
+      const expected = numberAsText(step.expected) || step.value;
+      return requireValidation(step.action, await deps.validateOutput(sessionId, expected), expected,
+        deps.captureOutput(sessionId)?.text);
+    }
     case 'validate_colors':
     case 'validate_formatting': {
       let expectedColors: ColorInfo[];
@@ -103,7 +108,9 @@ async function executeAction(step: TestStep, deps: StepDispatcherDeps): Promise<
       } catch {
         throw new Error('Invalid color validation format. Expected JSON array of ColorInfo objects.');
       }
-      return deps.validateFormatting(getSessionId(), expectedColors);
+      const sessionId = getSessionId();
+      return requireValidation(step.action, await deps.validateFormatting(sessionId, expectedColors), expectedColors,
+        deps.captureOutput(sessionId)?.colors);
     }
     case 'capture_output':
       return deps.captureOutput(getSessionId());
