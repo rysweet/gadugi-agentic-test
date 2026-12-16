@@ -17,7 +17,8 @@ import {
   TestStep,
   TestStatus,
   StepResult,
-  CommandResult
+  CommandResult,
+  CommandAttempt
 } from '../models/TestModels';
 import { createLogger } from '../utils/logger';
 import { delay } from '../utils/async';
@@ -27,7 +28,7 @@ import { CLIAgentConfig, CLIProcessInfo, ExecutionContext, StreamData, DEFAULT_C
 import { CLICommandRunner } from './cli/CLICommandRunner';
 import { CLIOutputParser } from './cli/CLIOutputParser';
 import { BaseAgent, ExecutionContext as AgentExecutionContext } from './BaseAgent';
-import { requireValidation } from './validationStep';
+import { requireValidation, numberAsText, exitCodeFrom } from './validationStep';
 
 export type { CLIAgentConfig, CLIProcessInfo, ExecutionContext, StreamData };
 
@@ -91,23 +92,26 @@ export class CLIAgent extends BaseAgent {
 
   async executeStep(step: TestStep, stepIndex: number, scenario?: OrchestratorScenario): Promise<StepResult> {
     const startTime = Date.now();
+    // Filled by command actions; kept in the step result when a command was retried.
+    const attempts: CommandAttempt[] = [];
+    const retried = (): Pick<StepResult, 'attempts'> => (attempts.length > 1 ? { attempts } : {});
     try {
       let result: unknown;
       const action = step.action.toLowerCase();
       if (COMMAND_ACTIONS.has(action)) {
-        result = await this.handleExecuteAction(step, scenario);
+        result = await this.handleExecuteAction(step, scenario, attempts);
       } else if (action === 'execute_with_input') {
         const parts = step.target.split(' ');
-        result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
+        result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario), attempts);
       } else if (action === 'wait_for_output') {
         result = await this.parser.waitForOutput(step.target, () => this.getAllOutput(), step.timeout || this.config.defaultTimeout);
       } else if (action === 'validate_output') {
-        const expected = step.expected || step.value;
+        const expected = numberAsText(step.expected) || step.value;
         const output = this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer());
         result = requireValidation(step.action, await this.parser.validateOutput(output, expected), expected, output);
       } else if (action === 'validate_exit_code') {
         const history = this.runner.getCommandHistory();
-        const expected = parseInt(step.expected || step.value || '0');
+        const expected = exitCodeFrom(step.action, step.expected || step.value || '0');
         result = requireValidation(step.action, this.parser.validateExitCode(history, expected), expected,
           history[history.length - 1]?.exitCode);
       } else if (action === 'capture_output') {
@@ -121,16 +125,17 @@ export class CLIAgent extends BaseAgent {
       } else if (action === 'change_directory') {
         this.config.workingDirectory = path.resolve(step.target);
       } else if (action === 'file_exists') {
-        result = await this.fileExists(step.target);
+        result = requireValidation(step.action, await this.fileExists(step.target), step.target, 'no such file');
       } else if (action === 'directory_exists') {
-        result = await this.directoryExists(step.target);
+        result = requireValidation(step.action, await this.directoryExists(step.target), step.target, 'no such directory');
       } else {
         throw new Error(`Unsupported CLI action: ${step.action}`);
       }
       return { stepIndex, status: TestStatus.PASSED, duration: Date.now() - startTime,
-        actualResult: typeof result === 'string' ? result : JSON.stringify(result) };
+        actualResult: typeof result === 'string' ? result : JSON.stringify(result), ...retried() };
     } catch (error: unknown) {
-      return { stepIndex, status: TestStatus.FAILED, duration: Date.now() - startTime, error: error instanceof Error ? error.message : String(error) };
+      return { stepIndex, status: TestStatus.FAILED, duration: Date.now() - startTime,
+        error: error instanceof Error ? error.message : String(error), ...retried() };
     }
   }
 
@@ -162,12 +167,13 @@ export class CLIAgent extends BaseAgent {
       .map(e => e.data).join('');
   }
 
-  private async handleExecuteAction(step: TestStep, scenario?: OrchestratorScenario): Promise<CommandResult> {
+  private async handleExecuteAction(step: TestStep, scenario: OrchestratorScenario | undefined,
+    attempts: CommandAttempt[]): Promise<CommandResult> {
     const parts = step.target.split(' ');
     const options: Partial<ExecutionContext> = {};
     if (step.timeout) options.timeout = step.timeout;
     if (step.value) { try { options.env = JSON.parse(step.value); } catch { options.input = step.value; } }
-    return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario));
+    return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario), attempts);
   }
 
   /** Add the scenario's working directory and retries to a command's options. */

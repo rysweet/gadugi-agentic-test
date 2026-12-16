@@ -20,6 +20,27 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
   scenarios in the `scenarios:` array, not just the first one
 
 ### Changed
+- **Failed checks fail their step** (#210) — a `validate_*` step whose check is
+  false is now FAILED, with the expected and actual values in its error, and
+  `gadugi-test run` exits non-zero. Before, the step was PASSED.
+  `file_exists` and `directory_exists` now fail their step when the path is
+  absent. A numeric `expected` on `validate_output` is compared as text, so
+  `expected: 8` matches output `8`. A `validate_exit_code` value that is not a
+  whole number fails the step, and the error names the value.
+- **Steps after a failed step** — later `validate_*` checks still run, so every
+  failed check is reported. After a failed check the other later steps run
+  too; after any other failed step they are skipped. With
+  `execution.continueOnFailure: false`, every failed step skips the later
+  steps that are not checks.
+- **Command retries** — a scenario's `config.retries` is now honoured. Without
+  it, `cli.maxRetries` applies, then `execution.maxRetries`, then the default
+  of 2. In each, 0 means one attempt. `cli.maxRetries` no longer has a
+  default, so `execution.maxRetries` alone takes effect. A scenario `retries`
+  that is not a whole number of 0 or more is ignored.
+- **Retried commands keep every attempt** — a step whose command ran more than
+  once lists each attempt's exit code, stdout and stderr in `attempts`, each
+  cut at the CLI agent's `maxBufferSize`. The command history records the real
+  last attempt, where it used to record exit code -1 with no output.
 - `ScenarioLoader.loadFromFile()` return type is now `Promise<ScenarioDefinition[]>`
   (always an array). Canonical and wrapped formats return `[scenario]`, legacy
   format returns all scenarios from the array.

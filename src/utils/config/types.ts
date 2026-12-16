@@ -82,7 +82,6 @@ export const DEFAULT_CONFIG: TestConfig = {
     defaultTimeout: 30000,
     environment: {},
     captureOutput: true,
-    maxRetries: 2,
     retryDelay: 1000
   },
   ui: {

@@ -32,6 +32,26 @@ export function requireValidation(
   throw new Error(`${action} failed: expected ${formatValue(expected)}, actual ${formatValue(actual)}`);
 }
 
+/**
+ * A number as text, so a YAML `expected: 8` compares with output "8".
+ * Any other value is returned unchanged.
+ */
+export function numberAsText(value: unknown): unknown {
+  return typeof value === 'number' ? String(value) : value;
+}
+
+/**
+ * The whole-number exit code a validate_exit_code step expects. Throws an
+ * error naming the value given when it is not one.
+ */
+export function exitCodeFrom(action: string, value: unknown): number {
+  const text = String(value).trim();
+  if (!/^-?\d+$/.test(text)) {
+    throw new Error(`${action} failed: expected exit code ${formatValue(value)} is not a whole number`);
+  }
+  return Number(text);
+}
+
 function formatValue(value: unknown): string {
   try {
     return JSON.stringify(value) ?? String(value);

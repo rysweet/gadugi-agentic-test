@@ -50,4 +50,19 @@ describe('TUIStepDispatcher validate_* steps (issue #210)', () => {
 
     expect(result.status).toBe(TestStatus.FAILED);
   });
+
+  it('passes a numeric expected value on validate_output as text', async () => {
+    const validateOutput = jest.fn().mockResolvedValue(true);
+    const deps = makeDeps({ validateOutput });
+
+    // A YAML scenario with `expected: 8` gives a number, whatever the type says.
+    await dispatchStep(
+      { action: 'validate_output', target: '', expected: 8 as unknown as string },
+      0,
+      deps,
+      logger
+    );
+
+    expect(validateOutput).toHaveBeenCalledWith('session-1', '8');
+  });
 });

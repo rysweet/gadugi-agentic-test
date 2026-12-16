@@ -104,27 +104,30 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
     }
     async executeStep(step, stepIndex, scenario) {
         const startTime = Date.now();
+        // Filled by command actions; kept in the step result when a command was retried.
+        const attempts = [];
+        const retried = () => (attempts.length > 1 ? { attempts } : {});
         try {
             let result;
             const action = step.action.toLowerCase();
             if (COMMAND_ACTIONS.has(action)) {
-                result = await this.handleExecuteAction(step, scenario);
+                result = await this.handleExecuteAction(step, scenario, attempts);
             }
             else if (action === 'execute_with_input') {
                 const parts = step.target.split(' ');
-                result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario));
+                result = await this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions({ input: step.value || '', ...(step.timeout !== undefined ? { timeout: step.timeout } : {}) }, scenario), attempts);
             }
             else if (action === 'wait_for_output') {
                 result = await this.parser.waitForOutput(step.target, () => this.getAllOutput(), step.timeout || this.config.defaultTimeout);
             }
             else if (action === 'validate_output') {
-                const expected = step.expected || step.value;
+                const expected = (0, validationStep_1.numberAsText)(step.expected) || step.value;
                 const output = this.parser.getLatestOutput(this.runner.getCommandHistory(), this.runner.getOutputBuffer());
                 result = (0, validationStep_1.requireValidation)(step.action, await this.parser.validateOutput(output, expected), expected, output);
             }
             else if (action === 'validate_exit_code') {
                 const history = this.runner.getCommandHistory();
-                const expected = parseInt(step.expected || step.value || '0');
+                const expected = (0, validationStep_1.exitCodeFrom)(step.action, step.expected || step.value || '0');
                 result = (0, validationStep_1.requireValidation)(step.action, this.parser.validateExitCode(history, expected), expected, history[history.length - 1]?.exitCode);
             }
             else if (action === 'capture_output') {
@@ -143,19 +146,20 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
                 this.config.workingDirectory = path.resolve(step.target);
             }
             else if (action === 'file_exists') {
-                result = await this.fileExists(step.target);
+                result = (0, validationStep_1.requireValidation)(step.action, await this.fileExists(step.target), step.target, 'no such file');
             }
             else if (action === 'directory_exists') {
-                result = await this.directoryExists(step.target);
+                result = (0, validationStep_1.requireValidation)(step.action, await this.directoryExists(step.target), step.target, 'no such directory');
             }
             else {
                 throw new Error(`Unsupported CLI action: ${step.action}`);
             }
             return { stepIndex, status: TestModels_1.TestStatus.PASSED, duration: Date.now() - startTime,
-                actualResult: typeof result === 'string' ? result : JSON.stringify(result) };
+                actualResult: typeof result === 'string' ? result : JSON.stringify(result), ...retried() };
         }
         catch (error) {
-            return { stepIndex, status: TestModels_1.TestStatus.FAILED, duration: Date.now() - startTime, error: error instanceof Error ? error.message : String(error) };
+            return { stepIndex, status: TestModels_1.TestStatus.FAILED, duration: Date.now() - startTime,
+                error: error instanceof Error ? error.message : String(error), ...retried() };
         }
     }
     async validateOutput(output, expected) {
@@ -186,7 +190,7 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
             .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
             .map(e => e.data).join('');
     }
-    async handleExecuteAction(step, scenario) {
+    async handleExecuteAction(step, scenario, attempts) {
         const parts = step.target.split(' ');
         const options = {};
         if (step.timeout)
@@ -199,7 +203,7 @@ class CLIAgent extends BaseAgent_1.BaseAgent {
                 options.input = step.value;
             }
         }
-        return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario));
+        return this.runner.executeCommand(parts[0], parts.slice(1), this.withScenarioOptions(options, scenario), attempts);
     }
     /** Add the scenario's working directory and retries to a command's options. */
     withScenarioOptions(options, scenario) {

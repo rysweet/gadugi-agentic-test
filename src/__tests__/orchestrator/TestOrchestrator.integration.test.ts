@@ -24,6 +24,7 @@ jest.mock('../../orchestrator/ScenarioRouter',    () => ({ ScenarioRouter:    je
 jest.mock('../../orchestrator/SessionManager',    () => ({ SessionManager:    jest.fn().mockImplementation(() => mockSessionInstance) }));
 jest.mock('../../orchestrator/ResultAggregator',  () => ({ ResultAggregator:  jest.fn().mockImplementation(() => mockAggregatorInstance) }));
 jest.mock('../../orchestrator/agentAdapters',     () => ({
+  adaptCLIConfig:      jest.fn(c => c.cli),
   adaptTUIConfig:      jest.fn(c => c),
   adaptPriorityConfig: jest.fn(c => c),
   adaptUIConfig:       jest.fn(c => c),

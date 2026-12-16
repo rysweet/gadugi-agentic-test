@@ -27,8 +27,11 @@ export interface CLIConfig {
   /** Path to log file for CLI output */
   logFile?: string;
   
-  /** Maximum number of retries for failed commands */
-  maxRetries: number;
+  /**
+   * Retries of a failed command; 0 means one attempt. Overrides
+   * execution.maxRetries; a scenario's `retries` overrides both.
+   */
+  maxRetries?: number;
   
   /** Delay between retries in milliseconds */
   retryDelay: number;
@@ -158,10 +161,17 @@ export interface ExecutionConfig {
   /** Default timeout for test scenarios in milliseconds */
   defaultTimeout: number;
   
-  /** Whether to continue execution after failures */
+  /**
+   * Whether to continue execution after failures. When false, a failed
+   * scenario stops the run, and after a failed step only the scenario's later
+   * validate_* checks run.
+   */
   continueOnFailure: boolean;
   
-  /** Maximum number of retries for failed tests */
+  /**
+   * Maximum number of retries for failed tests, and of a failed command when
+   * cli.maxRetries is not set; 0 means one attempt
+   */
   maxRetries: number;
   
   /** Delay between retries in milliseconds */

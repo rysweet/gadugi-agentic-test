@@ -10,6 +10,7 @@ import { CLICommandRunner } from '../cli/CLICommandRunner';
 import { CLIOutputParser } from '../cli/CLIOutputParser';
 import { DEFAULT_CLI_CONFIG, StreamData } from '../cli/types';
 import { TestLogger, LogLevel } from '../../utils/logger';
+import { CommandAttempt } from '../../models/TestModels';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -101,6 +102,30 @@ describe('CLICommandRunner', () => {
       await expect(
         runner.executeCommand('bash', ['-c', 'exit 3'], { expectedExitCodes: [0] })
       ).rejects.toThrow(/exit code/i);
+    });
+  });
+
+  describe('executeCommand() - retried attempts', () => {
+    it('keeps each attempt cut to maxBufferSize, and records the real last attempt', async () => {
+      const runner = new CLICommandRunner({
+        ...DEFAULT_CLI_CONFIG,
+        executionMode: 'spawn',
+        shell: false,
+        maxBufferSize: 4,
+        retryConfig: { maxRetries: 1, retryDelay: 0, retryOnExitCodes: [] }
+      } as any, makeLogger());
+      const attempts: CommandAttempt[] = [];
+
+      await expect(
+        runner.executeCommand('bash', ['-c', 'echo abcdefgh; echo ijklmnop >&2; exit 3'], {}, attempts)
+      ).rejects.toThrow(/exit code 3/);
+
+      const attempt = { exitCode: 3, stdout: 'abcd', stderr: 'ijkl' };
+      expect(attempts).toEqual([attempt, attempt]);
+      const history = runner.getCommandHistory();
+      expect(history).toHaveLength(1);
+      expect(history[0].exitCode).toBe(3);
+      expect(history[0].stderr).toContain('ijklmnop');
     });
   });
 

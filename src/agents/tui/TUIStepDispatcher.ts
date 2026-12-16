@@ -9,7 +9,7 @@
 import { TestStep, TestStatus, StepResult } from '../../models/TestModels';
 import { TestLogger } from '../../utils/logger';
 import { delay } from '../../utils/async';
-import { requireValidation } from '../validationStep';
+import { requireValidation, numberAsText } from '../validationStep';
 import { ColorInfo, InputSimulation, MenuNavigation, TerminalOutput } from './types';
 
 /**
@@ -96,7 +96,7 @@ async function executeAction(step: TestStep, deps: StepDispatcherDeps): Promise<
     }
     case 'validate_output': {
       const sessionId = getSessionId();
-      const expected = step.expected || step.value;
+      const expected = numberAsText(step.expected) || step.value;
       return requireValidation(step.action, await deps.validateOutput(sessionId, expected), expected,
         deps.captureOutput(sessionId)?.text);
     }

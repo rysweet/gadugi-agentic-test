@@ -32,7 +32,7 @@ import { filterScenariosForSuite } from '../lib/ScenarioLoader';
 import { ScenarioRouter } from './ScenarioRouter';
 import { SessionManager } from './SessionManager';
 import { ResultAggregator } from './ResultAggregator';
-import { adaptTUIConfig, adaptPriorityConfig, adaptUIConfig } from './agentAdapters';
+import { adaptCLIConfig, adaptTUIConfig, adaptPriorityConfig, adaptUIConfig } from './agentAdapters';
 
 /**
  * Suite filter configuration used internally by TestOrchestrator.
@@ -80,7 +80,7 @@ export class TestOrchestrator extends EventEmitter {
     this.config = config;
     this.abortController = new AbortController();
 
-    const cliAgent = new CLIAgent(config.cli);
+    const cliAgent = new CLIAgent(adaptCLIConfig(config));
     const tuiAgent = new TUIAgent(adaptTUIConfig(config.tui));
     const uiAgent = config.ui?.browser
       ? new ElectronUIAgent(adaptUIConfig(config.ui))

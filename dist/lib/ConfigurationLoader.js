@@ -56,7 +56,6 @@ function createDefaultConfig() {
             environment: cliEnvironment,
             captureOutput: true,
             shell: process.platform === 'win32' ? 'cmd.exe' : '/bin/bash',
-            maxRetries: 2,
             retryDelay: 1000
         },
         ui: {

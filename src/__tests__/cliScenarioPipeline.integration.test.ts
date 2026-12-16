@@ -132,7 +132,8 @@ scenarios:
     expect(mockRunnerInstance.executeCommand).toHaveBeenCalledWith(
       'node',
       ['--version'],
-      expect.any(Object)
+      expect.any(Object),
+      expect.any(Array)
     );
 
     const result2 = await agent.executeStep(orchestratorScenario.steps[1], 1);

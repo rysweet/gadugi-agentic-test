@@ -250,11 +250,11 @@ describe('CLIAgent.executeStep()', () => {
     expect(result.status).toBe(TestStatus.PASSED);
   });
 
-  it('file_exists returns PASSED (not throw) when access fails', async () => {
+  it('file_exists returns FAILED, naming the path, when access fails', async () => {
     (fs.access as jest.Mock).mockRejectedValueOnce(new Error('ENOENT'));
     const result = await agent.executeStep(makeStep('file_exists', 'missing.ts'), 0);
-    // Returns false, not throws — still PASSED with false result
-    expect(result.status).toBe(TestStatus.PASSED);
+    expect(result.status).toBe(TestStatus.FAILED);
+    expect(result.error).toContain('missing.ts');
   });
 
   it('directory_exists returns PASSED when dir stat succeeds', async () => {
@@ -306,7 +306,8 @@ describe('CLIAgent.execute() scenario working directory resolution', () => {
     expect(mockRunnerInstance.executeCommand).toHaveBeenCalledWith(
       'pwd',
       [],
-      expect.objectContaining({ cwd: '/workspace/from-cwd' })
+      expect.objectContaining({ cwd: '/workspace/from-cwd' }),
+      expect.any(Array)
     );
   });
 
@@ -318,7 +319,8 @@ describe('CLIAgent.execute() scenario working directory resolution', () => {
     expect(mockRunnerInstance.executeCommand).toHaveBeenCalledWith(
       'pwd',
       [],
-      expect.objectContaining({ cwd: '/workspace/from-working-directory' })
+      expect.objectContaining({ cwd: '/workspace/from-working-directory' }),
+      expect.any(Array)
     );
   });
 
@@ -337,7 +339,8 @@ describe('CLIAgent.execute() scenario working directory resolution', () => {
     expect(mockRunnerInstance.executeCommand).toHaveBeenCalledWith(
       'pwd',
       [],
-      expect.objectContaining({ cwd: '/workspace/from-working-directory' })
+      expect.objectContaining({ cwd: '/workspace/from-working-directory' }),
+      expect.any(Array)
     );
   });
 
@@ -349,7 +352,8 @@ describe('CLIAgent.execute() scenario working directory resolution', () => {
     expect(mockRunnerInstance.executeCommand).toHaveBeenCalledWith(
       'pwd',
       [],
-      expect.objectContaining({ cwd: '/workspace/from-system' })
+      expect.objectContaining({ cwd: '/workspace/from-system' }),
+      expect.any(Array)
     );
   });
 
