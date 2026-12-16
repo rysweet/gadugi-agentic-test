@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1964,6 +1964,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#continueonfailure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        continueOnFailure?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#description" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2074,6 +2085,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        retries?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2135,112 +2157,128 @@
 <hr />
 <p><a href="../../">@gadugi/agentic-test</a> / TestScenario</p>
 <h1 id="interface-testscenario">Interface: TestScenario<a class="headerlink" href="#interface-testscenario" title="Permanent link">&para;</a></h1>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L105">models/TestModels.ts:105</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L105">models/TestModels.ts:105</a></p>
 <p>Internal orchestrator scenario format - use scenarios/OrchestratorScenario for public API</p>
 <h2 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h2>
 <h3 id="agents">agents?<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>agents</strong>: <code>OrchestratorScenarioAgent</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L131">models/TestModels.ts:131</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L131">models/TestModels.ts:131</a></p>
 <p>Scenario agent declarations preserved for execution-time config</p>
 <hr />
 <h3 id="cleanup">cleanup?<a class="headerlink" href="#cleanup" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>cleanup</strong>: <code>OrchestratorStep</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L135">models/TestModels.ts:135</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L135">models/TestModels.ts:135</a></p>
 <p>Cleanup steps to run after test completion</p>
+<hr />
+<h3 id="continueonfailure">continueOnFailure?<a class="headerlink" href="#continueonfailure" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>optional</code> <strong>continueOnFailure</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L143">models/TestModels.ts:143</a></p>
+<p>false (from execution.continueOnFailure) means that after a failed step
+only later validate_* checks run. Otherwise a failed validate_* check lets
+every later step run, and any other failed step lets only the checks run.</p>
 <hr />
 <h3 id="description">description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>description</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L111">models/TestModels.ts:111</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L111">models/TestModels.ts:111</a></p>
 <p>Detailed description</p>
 <hr />
 <h3 id="enabled">enabled<a class="headerlink" href="#enabled" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>enabled</strong>: <code>boolean</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L129">models/TestModels.ts:129</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L129">models/TestModels.ts:129</a></p>
 <p>Whether this test is currently enabled</p>
 <hr />
 <h3 id="environment">environment?<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>environment</strong>: <code>Record</code>\&lt;<code>string</code>, <code>string</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L133">models/TestModels.ts:133</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L133">models/TestModels.ts:133</a></p>
 <p>Environment variables or configuration needed</p>
 <hr />
 <h3 id="estimatedduration">estimatedDuration<a class="headerlink" href="#estimatedduration" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>estimatedDuration</strong>: <code>number</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L125">models/TestModels.ts:125</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L125">models/TestModels.ts:125</a></p>
 <p>Estimated execution time in seconds</p>
 <hr />
 <h3 id="expectedoutcome">expectedOutcome<a class="headerlink" href="#expectedoutcome" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>expectedOutcome</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L123">models/TestModels.ts:123</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L123">models/TestModels.ts:123</a></p>
 <p>Expected final outcome</p>
 <hr />
 <h3 id="id">id<a class="headerlink" href="#id" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>id</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L107">models/TestModels.ts:107</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L107">models/TestModels.ts:107</a></p>
 <p>Unique identifier for the scenario</p>
 <hr />
 <h3 id="interface">interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>interface</strong>: <a href="../../enumerations/TestInterface/"><code>TestInterface</code></a></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L115">models/TestModels.ts:115</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L115">models/TestModels.ts:115</a></p>
 <p>Interface type being tested</p>
 <hr />
 <h3 id="name">name<a class="headerlink" href="#name" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>name</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L109">models/TestModels.ts:109</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L109">models/TestModels.ts:109</a></p>
 <p>Human-readable name</p>
 <hr />
 <h3 id="prerequisites">prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>prerequisites</strong>: <code>string</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L117">models/TestModels.ts:117</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L117">models/TestModels.ts:117</a></p>
 <p>Prerequisites or setup requirements</p>
 <hr />
 <h3 id="priority">priority<a class="headerlink" href="#priority" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>priority</strong>: <code>Priority</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L113">models/TestModels.ts:113</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L113">models/TestModels.ts:113</a></p>
 <p>Test priority level</p>
+<hr />
+<h3 id="retries">retries?<a class="headerlink" href="#retries" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>optional</code> <strong>retries</strong>: <code>number</code></p>
+</blockquote>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L137">models/TestModels.ts:137</a></p>
+<p>Retries after a failed attempt, from the scenario's <code>config.retries</code>; 0 means one attempt</p>
 <hr />
 <h3 id="steps">steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>steps</strong>: <code>OrchestratorStep</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L119">models/TestModels.ts:119</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L119">models/TestModels.ts:119</a></p>
 <p>Test execution steps</p>
 <hr />
 <h3 id="tags">tags<a class="headerlink" href="#tags" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>tags</strong>: <code>string</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L127">models/TestModels.ts:127</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L127">models/TestModels.ts:127</a></p>
 <p>Tags for categorization and filtering</p>
 <hr />
 <h3 id="verifications">verifications<a class="headerlink" href="#verifications" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>verifications</strong>: <code>VerificationStep</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/models/TestModels.ts#L121">models/TestModels.ts:121</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/models/TestModels.ts#L121">models/TestModels.ts:121</a></p>
 <p>Verification steps to validate results</p>
 
 
@@ -2313,10 +2351,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

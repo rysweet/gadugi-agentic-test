@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3115,7 +3115,7 @@
 <p><strong>Parameters:</strong>
 - <code>config: TestConfig</code> - Global configuration object</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TestOrchestrator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TestOrchestrator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">orchestrator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TestOrchestrator</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">execution</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -3128,11 +3128,11 @@
 <span class="w">    </span><span class="nx">workingDirectory</span><span class="o">:</span><span class="w"> </span><span class="kt">process.cwd</span><span class="p">()</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">ui</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/path/to/app.exe&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">'/path/to/app.exe'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">headless</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">github</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;owner/repo&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">'owner/repo'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
@@ -3146,16 +3146,16 @@
 <p><strong>Returns:</strong> <code>Promise&lt;TestSession&gt;</code> - Complete session results</p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Run smoke tests</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">&#39;smoke&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">'smoke'</span><span class="p">);</span>
 
 <span class="c1">// Run specific files</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">&#39;full&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="s1">&#39;./tests/login.yaml&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./tests/dashboard.yaml&#39;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">'full'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s1">'./tests/login.yaml'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./tests/dashboard.yaml'</span>
 <span class="p">]);</span>
 
 <span class="c1">// Run all scenarios in directory</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">&#39;regression&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">'regression'</span><span class="p">);</span>
 </code></pre></div></p>
 <h5 id="abort-void"><code>abort(): void</code><a class="headerlink" href="#abort-void" title="Permanent link">&para;</a></h5>
 <p>Abort the current test session.</p>
@@ -3181,21 +3181,21 @@
 </blockquote>
 <h4 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">OrchestratorEvents</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="s1">&#39;session:start&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;session:end&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;scenario:start&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;scenario:end&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">TestResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;phase:start&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;phase:end&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
-<span class="w">  </span><span class="s1">&#39;error&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'session:start'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'session:end'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'scenario:start'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'scenario:end'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">TestResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'phase:start'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'phase:end'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="s1">'error'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;scenario:start&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'scenario:start'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Starting: </span><span class="si">${</span><span class="nx">scenario</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;scenario:end&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'scenario:end'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Completed: </span><span class="si">${</span><span class="nx">scenario</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> - </span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div></p>
@@ -3213,7 +3213,7 @@
 <p>Initialize the agent and validate configuration.</p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/path/to/app.exe&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">'/path/to/app.exe'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">defaultTimeout</span><span class="o">:</span><span class="w"> </span><span class="kt">10000</span>
 <span class="p">});</span>
 
@@ -3234,8 +3234,8 @@
 <p><strong>Parameters:</strong>
 - <code>tabName: string</code> - Display name of the tab</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickTab</span><span class="p">(</span><span class="s1">&#39;Settings&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickTab</span><span class="p">(</span><span class="s1">&#39;Build Configuration&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickTab</span><span class="p">(</span><span class="s1">'Settings'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickTab</span><span class="p">(</span><span class="s1">'Build Configuration'</span><span class="p">);</span>
 </code></pre></div></p>
 <h5 id="fillinputselector-string-value-string-promisevoid"><code>fillInput(selector: string, value: string): Promise&lt;void&gt;</code><a class="headerlink" href="#fillinputselector-string-value-string-promisevoid" title="Permanent link">&para;</a></h5>
 <p>Fill an input field with validation.</p>
@@ -3243,16 +3243,16 @@
 - <code>selector: string</code> - CSS selector or data-testid
 - <code>value: string</code> - Value to fill</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">fillInput</span><span class="p">(</span><span class="s1">&#39;[data-testid=&quot;username&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;testuser&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">fillInput</span><span class="p">(</span><span class="s1">&#39;#email&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;test@example.com&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">fillInput</span><span class="p">(</span><span class="s1">'[data-testid="username"]'</span><span class="p">,</span><span class="w"> </span><span class="s1">'testuser'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">fillInput</span><span class="p">(</span><span class="s1">'#email'</span><span class="p">,</span><span class="w"> </span><span class="s1">'test@example.com'</span><span class="p">);</span>
 </code></pre></div></p>
 <h5 id="clickbuttonselector-string-promisevoid"><code>clickButton(selector: string): Promise&lt;void&gt;</code><a class="headerlink" href="#clickbuttonselector-string-promisevoid" title="Permanent link">&para;</a></h5>
 <p>Click a button or clickable element.</p>
 <p><strong>Parameters:</strong>
 - <code>selector: string</code> - CSS selector for the element</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickButton</span><span class="p">(</span><span class="s1">&#39;[data-testid=&quot;submit-btn&quot;]&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickButton</span><span class="p">(</span><span class="s1">&#39;button:has-text(&quot;Save&quot;)&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickButton</span><span class="p">(</span><span class="s1">'[data-testid="submit-btn"]'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">clickButton</span><span class="p">(</span><span class="s1">'button:has-text("Save")'</span><span class="p">);</span>
 </code></pre></div></p>
 <h5 id="waitforelementselector-string-options-waitoptions-promiselocator"><code>waitForElement(selector: string, options?: WaitOptions): Promise&lt;Locator&gt;</code><a class="headerlink" href="#waitforelementselector-string-options-waitoptions-promiselocator" title="Permanent link">&para;</a></h5>
 <p>Wait for an element to appear or reach a specific state.</p>
@@ -3260,25 +3260,25 @@
 - <code>selector: string</code> - CSS selector
 - <code>options?: WaitOptions</code> - Wait configuration</p>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">WaitOptions</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">state</span><span class="o">?:</span><span class="w"> </span><span class="s1">&#39;attached&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;detached&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;visible&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;hidden&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">state</span><span class="o">?:</span><span class="w"> </span><span class="s1">'attached'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'detached'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'visible'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'hidden'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">timeout?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Wait for element to be visible</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">waitForElement</span><span class="p">(</span><span class="s1">&#39;[data-testid=&quot;success-message&quot;]&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">waitForElement</span><span class="p">(</span><span class="s1">'[data-testid="success-message"]'</span><span class="p">);</span>
 
 <span class="c1">// Wait for element to be hidden</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">waitForElement</span><span class="p">(</span><span class="s1">&#39;[data-testid=&quot;loading&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;hidden&#39;</span><span class="p">,</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">waitForElement</span><span class="p">(</span><span class="s1">'[data-testid="loading"]'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'hidden'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30000</span>
 <span class="p">});</span>
 </code></pre></div></p>
 <h5 id="getelementtextselector-string-promisestring"><code>getElementText(selector: string): Promise&lt;string&gt;</code><a class="headerlink" href="#getelementtextselector-string-promisestring" title="Permanent link">&para;</a></h5>
 <p>Get text content from an element.</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">errorMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">getElementText</span><span class="p">(</span><span class="s1">&#39;[data-testid=&quot;error&quot;]&#39;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">getElementText</span><span class="p">(</span><span class="s1">&#39;h1&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">errorMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">getElementText</span><span class="p">(</span><span class="s1">'[data-testid="error"]'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">getElementText</span><span class="p">(</span><span class="s1">'h1'</span><span class="p">);</span>
 </code></pre></div></p>
 <h4 id="state-capture-methods">State Capture Methods<a class="headerlink" href="#state-capture-methods" title="Permanent link">&para;</a></h4>
 <h5 id="screenshotname-string-promisescreenshotmetadata"><code>screenshot(name: string): Promise&lt;ScreenshotMetadata&gt;</code><a class="headerlink" href="#screenshotname-string-promisescreenshotmetadata" title="Permanent link">&para;</a></h5>
@@ -3295,7 +3295,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">screenshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">&#39;login_success&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">screenshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">'login_success'</span><span class="p">);</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Screenshot saved: </span><span class="si">${</span><span class="nx">screenshot</span><span class="p">.</span><span class="nx">filePath</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 </code></pre></div></p>
 <h5 id="capturestate-promiseappstate"><code>captureState(): Promise&lt;AppState&gt;</code><a class="headerlink" href="#capturestate-promiseappstate" title="Permanent link">&para;</a></h5>
@@ -3303,7 +3303,7 @@
 <p><strong>Returns:</strong> <code>AppState</code> - Complete application state</p>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">AppState</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="kt">Date</span><span class="p">;</span>
-<span class="w">  </span><span class="kd">interface</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;GUI&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;CLI&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;API&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">interface</span><span class="o">:</span><span class="w"> </span><span class="s1">'GUI'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'CLI'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'API'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">screenshotPath?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">url?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">title?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
@@ -3323,14 +3323,14 @@
 <p>Execute a complete test scenario.</p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">scenario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;login-test&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;User Login Flow&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'login-test'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'User Login Flow'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">steps</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;launch_electron&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">20000</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;fill&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;username&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;testuser&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;fill&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;password&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;password&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;login-btn&quot;]&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;wait_for_element&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;dashboard&quot;]&#39;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'launch_electron'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">20000</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'fill'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="username"]'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">'testuser'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'fill'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="password"]'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s1">'password'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="login-btn"]'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'wait_for_element'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="dashboard"]'</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">};</span>
 
@@ -3340,8 +3340,8 @@
 <p>Execute a single test step.</p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;click&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;save-btn&quot;]&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'click'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="save-btn"]'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">5000</span>
 <span class="p">};</span>
 
@@ -3361,7 +3361,7 @@
 <span class="w">  </span><span class="nx">slowMo?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nx">screenshotConfig</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">mode</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;off&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;on&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;only-on-failure&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">mode</span><span class="o">:</span><span class="w"> </span><span class="s1">'off'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'on'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'only-on-failure'</span><span class="p">;</span>
 <span class="w">    </span><span class="nx">directory</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">    </span><span class="nx">fullPage</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
 <span class="w">  </span><span class="p">};</span>
@@ -3459,9 +3459,9 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="s1">&#39;npm test&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="s1">'npm test'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">60000</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">workingDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./my-project&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">workingDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">'./my-project'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">expectExitCode</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span>
 <span class="p">});</span>
 
@@ -3478,18 +3478,18 @@
 </ol>
 <p>For each candidate agent, <code>config.workingDirectory</code> is used when it is a non-empty string; otherwise <code>config.cwd</code> is used when it is a non-empty string. If both fields are present, <code>workingDirectory</code> wins. Empty strings and non-string values are not treated as configured cwd values.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;repo-cli&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"repo-cli"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"cli"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./ignored&quot;</span>
-<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./packages/app&quot;</span>
+<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">"./ignored"</span>
+<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"./packages/app"</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Run</span><span class="nv"> </span><span class="s">tests&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;repo-cli&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Run</span><span class="nv"> </span><span class="s">tests"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"repo-cli"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">test&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">test"</span>
 </code></pre></div>
 <p>The <code>npm test</code> command runs from <code>./packages/app</code> because <code>repo-cli</code> is the first command-capable agent with cwd configuration.</p>
 <h5 id="startinteractivesessioncommand-string-promiseinteractivesession"><code>startInteractiveSession(command: string): Promise&lt;InteractiveSession&gt;</code><a class="headerlink" href="#startinteractivesessioncommand-string-promiseinteractivesession" title="Permanent link">&para;</a></h5>
@@ -3501,9 +3501,9 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">startInteractiveSession</span><span class="p">(</span><span class="s1">&#39;npm run dev&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">&#39;Server running on port 3000&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">&#39;q&#39;</span><span class="p">);</span><span class="w"> </span><span class="c1">// Quit</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">startInteractiveSession</span><span class="p">(</span><span class="s1">'npm run dev'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">'Server running on port 3000'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">'q'</span><span class="p">);</span><span class="w"> </span><span class="c1">// Quit</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
 </code></pre></div></p>
 <h3 id="issuereporter">IssueReporter<a class="headerlink" href="#issuereporter" title="Permanent link">&para;</a></h3>
@@ -3514,7 +3514,7 @@
 <h5 id="executescenario-orchestratorscenario-promise-issuenumber-number-url-string-null"><code>execute(scenario: OrchestratorScenario): Promise&lt;{ issueNumber: number; url: string } | null&gt;</code><a class="headerlink" href="#executescenario-orchestratorscenario-promise-issuenumber-number-url-string-null" title="Permanent link">&para;</a></h5>
 <p>Execute the reporter against a scenario. Creates a GitHub issue for the failure described in the scenario and returns the issue number and URL, or <code>null</code> if issue creation was skipped (e.g., duplicate detected).</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">reporter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">IssueReporter</span><span class="p">({</span><span class="w"> </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;owner/repo&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">reporter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">IssueReporter</span><span class="p">({</span><span class="w"> </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">'owner/repo'</span><span class="p">,</span><span class="w"> </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">reporter</span><span class="p">.</span><span class="nx">initialize</span><span class="p">();</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">reporter</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">scenario</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3526,11 +3526,11 @@
 <p><strong>Returns:</strong> Issue number or null if creation failed</p>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">issueNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">issueReporter</span><span class="p">.</span><span class="nx">reportFailure</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">scenarioId</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;login-test&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scenarioId</span><span class="o">:</span><span class="w"> </span><span class="s1">'login-test'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(),</span>
-<span class="w">  </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Login button not responding&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">category</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;ui&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">logs</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;Error: Timeout waiting for element&#39;</span><span class="p">]</span>
+<span class="w">  </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="s1">'Login button not responding'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">category</span><span class="o">:</span><span class="w"> </span><span class="s1">'ui'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">logs</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'Error: Timeout waiting for element'</span><span class="p">]</span>
 <span class="p">});</span>
 
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Created issue #</span><span class="si">${</span><span class="nx">issueNumber</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -3554,10 +3554,10 @@
 <span class="p">}</span>
 
 <span class="kd">enum</span><span class="w"> </span><span class="nx">Priority</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">CRITICAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;critical&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">HIGH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;high&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">MEDIUM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;medium&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">LOW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;low&#39;</span>
+<span class="w">  </span><span class="nx">CRITICAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'critical'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">HIGH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'high'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MEDIUM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'medium'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">LOW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'low'</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example:</strong>
@@ -3600,7 +3600,7 @@
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">ScenarioAgent</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">id?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">name?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
-<span class="w">  </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">                  </span><span class="c1">// &quot;cli&quot; and &quot;system&quot; are command-capable</span>
+<span class="w">  </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">                  </span><span class="c1">// "cli" and "system" are command-capable</span>
 <span class="w">  </span><span class="nx">config?</span><span class="o">:</span><span class="w"> </span><span class="kt">ScenarioAgentConfig</span><span class="p">;</span>
 <span class="p">}</span>
 
@@ -3614,7 +3614,7 @@
 <h3 id="uiconfig">UIConfig<a class="headerlink" href="#uiconfig" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">UIConfig</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">executablePath?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
-<span class="w">  </span><span class="nx">browser</span><span class="o">?:</span><span class="w"> </span><span class="s1">&#39;chromium&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;firefox&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;webkit&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">browser</span><span class="o">?:</span><span class="w"> </span><span class="s1">'chromium'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'firefox'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'webkit'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">headless?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">viewport</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">};</span>
 <span class="w">  </span><span class="nx">timeout?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
@@ -3622,7 +3622,7 @@
 </code></pre></div>
 <h3 id="githubconfig">GitHubConfig<a class="headerlink" href="#githubconfig" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">GitHubConfig</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">repository?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">           </span><span class="c1">// Format: &#39;owner/repo&#39;</span>
+<span class="w">  </span><span class="nx">repository?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">           </span><span class="c1">// Format: 'owner/repo'</span>
 <span class="w">  </span><span class="nx">token?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">createIssues?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w">        </span><span class="c1">// Default: false</span>
 <span class="w">  </span><span class="nx">labels?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
@@ -3648,10 +3648,10 @@
 <span class="p">}</span>
 
 <span class="kd">enum</span><span class="w"> </span><span class="nx">TestInterface</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">GUI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;gui&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">CLI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;cli&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">API</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;api&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">MIXED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;mixed&#39;</span>
+<span class="w">  </span><span class="nx">GUI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'gui'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">CLI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'cli'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">API</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'api'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MIXED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'mixed'</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="teststep-scenarios-module">TestStep (scenarios module)<a class="headerlink" href="#teststep-scenarios-module" title="Permanent link">&para;</a></h3>
@@ -3688,7 +3688,7 @@
 </code></pre></div>
 <h3 id="stepcondition">StepCondition<a class="headerlink" href="#stepcondition" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">StepCondition</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">when</span><span class="o">?:</span><span class="w"> </span><span class="s1">&#39;always&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;previous_step_passed&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;previous_step_failed&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">when</span><span class="o">?:</span><span class="w"> </span><span class="s1">'always'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'previous_step_passed'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'previous_step_failed'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">unless?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3709,10 +3709,10 @@
 <span class="p">}</span>
 
 <span class="kd">enum</span><span class="w"> </span><span class="nx">TestStatus</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">PASSED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;passed&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">FAILED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;failed&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">SKIPPED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;skipped&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">ERROR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;error&#39;</span>
+<span class="w">  </span><span class="nx">PASSED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'passed'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">FAILED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'failed'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">SKIPPED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'skipped'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">ERROR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'error'</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="testerror">TestError<a class="headerlink" href="#testerror" title="Permanent link">&para;</a></h3>
@@ -3758,17 +3758,17 @@
 </code></pre></div>
 <p><strong>Examples:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Quick single test</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">quickStart</span><span class="p">(</span><span class="s1">&#39;./tests/smoke-test.yaml&#39;</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">quickStart</span><span class="p">(</span><span class="s1">'./tests/smoke-test.yaml'</span><span class="p">);</span>
 
 <span class="c1">// Quick multiple tests</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">quickStartMultiple</span><span class="p">([</span>
-<span class="w">  </span><span class="s1">&#39;./tests/login.yaml&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./tests/dashboard.yaml&#39;</span>
+<span class="w">  </span><span class="s1">'./tests/login.yaml'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./tests/dashboard.yaml'</span>
 <span class="p">]);</span>
 
 <span class="c1">// Manual agent creation</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">uiAgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createElectronUIAgent</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/path/to/app.exe&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">'/path/to/app.exe'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headless</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span>
 <span class="p">});</span>
 </code></pre></div></p>
@@ -3785,12 +3785,12 @@
 </code></pre></div>
 <p><strong>Examples:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Load configuration</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">loadConfig</span><span class="p">(</span><span class="s1">&#39;./gadugi.config.js&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">loadConfig</span><span class="p">(</span><span class="s1">'./gadugi.config.js'</span><span class="p">);</span>
 
 <span class="c1">// Environment validation</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">envCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">validateEnvironment</span><span class="p">();</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">envCheck</span><span class="p">.</span><span class="nx">valid</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Missing environment variables:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">envCheck</span><span class="p">.</span><span class="nx">missing</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Missing environment variables:'</span><span class="p">,</span><span class="w"> </span><span class="nx">envCheck</span><span class="p">.</span><span class="nx">missing</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Merge configurations</span>
@@ -3844,13 +3844,13 @@
 <p><strong>Legacy format conversion:</strong> When the top-level <code>type</code> field is <code>'cli'</code>, each scenario in the array gets a <code>cli-agent</code> (type <code>'cli'</code>). Steps with <code>type: command</code> are mapped to <code>action: 'command'</code> with the command string set as <code>target</code> and <code>expected_output</code> set as <code>expected</code>.</p>
 <p><strong>Examples:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Load single file — may return 1 or many scenarios</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">scenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ScenarioLoader</span><span class="p">.</span><span class="nx">loadFromFile</span><span class="p">(</span><span class="s1">&#39;./tests/login.yaml&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">scenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ScenarioLoader</span><span class="p">.</span><span class="nx">loadFromFile</span><span class="p">(</span><span class="s1">'./tests/login.yaml'</span><span class="p">);</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">scenario</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">scenarios</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Loaded: </span><span class="si">${</span><span class="nx">scenario</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Load all scenarios from directory (flattened)</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">allScenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ScenarioLoader</span><span class="p">.</span><span class="nx">loadFromDirectory</span><span class="p">(</span><span class="s1">&#39;./tests/&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">allScenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ScenarioLoader</span><span class="p">.</span><span class="nx">loadFromDirectory</span><span class="p">(</span><span class="s1">'./tests/'</span><span class="p">);</span>
 
 <span class="c1">// Each scenario is a full ScenarioDefinition</span>
 <span class="nx">allScenarios</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -3872,7 +3872,7 @@
 <span class="p">}</span>
 
 <span class="kd">interface</span><span class="w"> </span><span class="nx">CompareOptions</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">algorithm</span><span class="o">?:</span><span class="w"> </span><span class="s1">&#39;pixel-by-pixel&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;perceptual&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;structural&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">algorithm</span><span class="o">?:</span><span class="w"> </span><span class="s1">'pixel-by-pixel'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'perceptual'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'structural'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">threshold?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">includeAA?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">createDiffImage?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
@@ -3889,16 +3889,16 @@
 </code></pre></div>
 <p><strong>Examples:</strong>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">baseDir</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;by-scenario&#39;</span>
+<span class="w">  </span><span class="nx">baseDir</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s1">'by-scenario'</span>
 <span class="p">});</span>
 
 <span class="c1">// Compare screenshots</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">comparison</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">compareScreenshots</span><span class="p">(</span>
-<span class="w">  </span><span class="s1">&#39;./baseline/login.png&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./actual/login.png&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./baseline/login.png'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./actual/login.png'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;perceptual&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'perceptual'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.05</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">createDiffImage</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span>
 <span class="w">  </span><span class="p">}</span>
@@ -3954,7 +3954,7 @@
 <span class="p">}</span>
 
 <span class="kd">interface</span><span class="w"> </span><span class="nx">CIEnvironment</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;github-actions&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;jenkins&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;azure-devops&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;gitlab-ci&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;unknown&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s1">'github-actions'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'jenkins'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'azure-devops'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'gitlab-ci'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">buildNumber?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">commitSha?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">branch?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
@@ -3965,39 +3965,39 @@
 <h2 id="event-system">Event System<a class="headerlink" href="#event-system" title="Permanent link">&para;</a></h2>
 <p>All major components emit events for monitoring and integration.</p>
 <h3 id="orchestrator-events">Orchestrator Events<a class="headerlink" href="#orchestrator-events" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;session:start&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'session:start'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Session </span><span class="si">${</span><span class="nx">session</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb"> started`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;scenario:start&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'scenario:start'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Starting </span><span class="si">${</span><span class="nx">scenario</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;scenario:end&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">TestResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'scenario:end'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">TestResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">scenario</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb"> (</span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">duration</span><span class="si">}</span><span class="sb">ms)`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;phase:start&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'phase:start'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">phase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Phase started: </span><span class="si">${</span><span class="nx">phase</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;error&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Orchestrator error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Orchestrator error:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
 <h3 id="agent-events">Agent Events<a class="headerlink" href="#agent-events" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// ElectronUIAgent events</span>
-<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;initialized&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;UI Agent ready&#39;</span><span class="p">));</span>
-<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;launched&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Application launched&#39;</span><span class="p">));</span>
-<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;screenshot&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Screenshot: </span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
-<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;websocket_connected&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;WebSocket connected&#39;</span><span class="p">));</span>
-<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;websocket_event&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">WebSocketEvent</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'initialized'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'UI Agent ready'</span><span class="p">));</span>
+<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'launched'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Application launched'</span><span class="p">));</span>
+<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'screenshot'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Screenshot: </span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
+<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'websocket_connected'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'WebSocket connected'</span><span class="p">));</span>
+<span class="nx">uiAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'websocket_event'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">WebSocketEvent</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`WebSocket: </span><span class="si">${</span><span class="nx">event</span><span class="p">.</span><span class="kr">type</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
 <span class="p">});</span>
 
 <span class="c1">// CLIAgent events</span>
-<span class="nx">cliAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;command_start&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">command</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Running: </span><span class="si">${</span><span class="nx">command</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
-<span class="nx">cliAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;command_end&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">command</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">CommandResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">cliAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'command_start'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">command</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Running: </span><span class="si">${</span><span class="nx">command</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
+<span class="nx">cliAgent</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'command_end'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">command</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">CommandResult</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Completed: </span><span class="si">${</span><span class="nx">command</span><span class="si">}</span><span class="sb"> (exit: </span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">exitCode</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -4032,26 +4032,26 @@
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">scenario</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">TimeoutError</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Operation timed out, retrying...&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Operation timed out, retrying...'</span><span class="p">);</span>
 <span class="w">    </span><span class="c1">// Retry logic</span>
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ValidationError</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Validation failed:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">errors</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Validation failed:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">errors</span><span class="p">);</span>
 <span class="w">    </span><span class="c1">// Handle validation errors</span>
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Unexpected error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Unexpected error:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">error</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1">// Global error handling</span>
-<span class="nx">process</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;unhandledRejection&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">,</span><span class="w"> </span><span class="nx">promise</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Unhandled rejection at:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">promise</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;reason:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">);</span>
+<span class="nx">process</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'unhandledRejection'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">,</span><span class="w"> </span><span class="nx">promise</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Unhandled rejection at:'</span><span class="p">,</span><span class="w"> </span><span class="nx">promise</span><span class="p">,</span><span class="w"> </span><span class="s1">'reason:'</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
 <h3 id="recovery-strategies">Recovery Strategies<a class="headerlink" href="#recovery-strategies" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Configure automatic recovery</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/path/to/app.exe&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="s1">'/path/to/app.exe'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">recoveryConfig</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">maxRetries</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">retryDelay</span><span class="o">:</span><span class="w"> </span><span class="kt">2000</span><span class="p">,</span>
@@ -4081,10 +4081,10 @@
 <hr />
 <h2 id="advanced-usage-examples">Advanced Usage Examples<a class="headerlink" href="#advanced-usage-examples" title="Permanent link">&para;</a></h2>
 <h3 id="custom-agent-creation">Custom Agent Creation<a class="headerlink" href="#custom-agent-creation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">IAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">TestResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">IAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">TestScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">TestResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="kd">class</span><span class="w"> </span><span class="nx">CustomDatabaseAgent</span><span class="w"> </span><span class="k">implements</span><span class="w"> </span><span class="nx">IAgent</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CustomDatabaseAgent&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CustomDatabaseAgent'</span><span class="p">;</span>
 <span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">.</span><span class="nx">API</span><span class="p">;</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">initialize</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4112,15 +4112,15 @@
 <h3 id="advanced-scenario-composition">Advanced Scenario Composition<a class="headerlink" href="#advanced-scenario-composition" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Programmatic scenario creation</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">dynamicScenario</span><span class="o">:</span><span class="w"> </span><span class="kt">TestScenario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;dynamic-test&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Dynamic User Test&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'dynamic-test'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Dynamic User Test'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">steps</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;launch_electron&#39;</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span>
+<span class="w">      </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'launch_electron'</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">...</span><span class="nx">users</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">user</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
-<span class="w">      </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;test_user_flow&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'test_user_flow'</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="kt">user.id</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="nx">user</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}))</span>
@@ -4133,11 +4133,11 @@
 <span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="sb">`login-</span><span class="si">${</span><span class="nx">username</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="sb">`Login Test for </span><span class="si">${</span><span class="nx">username</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">steps</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;launch_electron&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;fill&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;username&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">username</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;fill&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;password&quot;]&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">password</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;login-btn&quot;]&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;wait_for_element&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[data-testid=&quot;dashboard&quot;]&#39;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'launch_electron'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'fill'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="username"]'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">username</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'fill'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="password"]'</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">password</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="login-btn"]'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s1">'wait_for_element'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="s1">'[data-testid="dashboard"]'</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="w">  </span><span class="p">};</span>
 <span class="p">}</span>
@@ -4153,15 +4153,15 @@
 
 <span class="c1">// Example plugin</span>
 <span class="kd">class</span><span class="w"> </span><span class="nx">ReportingPlugin</span><span class="w"> </span><span class="k">implements</span><span class="w"> </span><span class="nx">GadugiPlugin</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ReportingPlugin&#39;</span><span class="p">;</span>
-<span class="w">  </span><span class="nx">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;1.0.0&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ReportingPlugin'</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1.0.0'</span><span class="p">;</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">install</span><span class="p">(</span><span class="nx">orchestrator</span><span class="o">:</span><span class="w"> </span><span class="kt">TestOrchestrator</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;session:end&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">generateReport</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'session:end'</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">generateReport</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">uninstall</span><span class="p">(</span><span class="nx">orchestrator</span><span class="o">:</span><span class="w"> </span><span class="kt">TestOrchestrator</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">off</span><span class="p">(</span><span class="s1">&#39;session:end&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">generateReport</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">orchestrator</span><span class="p">.</span><span class="nx">off</span><span class="p">(</span><span class="s1">'session:end'</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">generateReport</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="nx">generateReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">session</span><span class="o">:</span><span class="w"> </span><span class="kt">TestSession</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4177,8 +4177,8 @@
 <h2 id="base-classes">Base Classes<a class="headerlink" href="#base-classes" title="Permanent link">&para;</a></h2>
 <h3 id="baseagent">BaseAgent<a class="headerlink" href="#baseagent" title="Permanent link">&para;</a></h3>
 <p>Abstract base class that all test-executing agents extend. Implements the <code>IAgent</code> interface using the template-method pattern, providing a shared <code>execute()</code> loop and requiring subclasses to implement <code>executeStep()</code> and <code>buildResult()</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">EventEmitter</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;events&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">IAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">EventEmitter</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'events'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">IAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="k">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">EventEmitter</span><span class="w"> </span><span class="k">implements</span><span class="w"> </span><span class="nx">IAgent</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">abstract</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
@@ -4199,10 +4199,10 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example - creating a custom agent:</strong>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">ExecutionContext</span><span class="p">,</span><span class="w"> </span><span class="nx">StepResult</span><span class="p">,</span><span class="w"> </span><span class="nx">OrchestratorScenario</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">ExecutionContext</span><span class="p">,</span><span class="w"> </span><span class="nx">StepResult</span><span class="p">,</span><span class="w"> </span><span class="nx">OrchestratorScenario</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="kd">class</span><span class="w"> </span><span class="nx">CustomAgent</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CustomAgent&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CustomAgent'</span><span class="p">;</span>
 <span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">.</span><span class="nx">CLI</span><span class="p">;</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">initialize</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4212,7 +4212,7 @@
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">cleanup</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{}</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">executeStep</span><span class="p">(</span><span class="nx">step</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">,</span><span class="w"> </span><span class="nx">index</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">StepResult</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;passed&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="nx">stepIndex</span><span class="o">:</span><span class="w"> </span><span class="kt">index</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">'passed'</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="nx">stepIndex</span><span class="o">:</span><span class="w"> </span><span class="kt">index</span><span class="w"> </span><span class="p">};</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="k">protected</span><span class="w"> </span><span class="nx">buildResult</span><span class="p">(</span><span class="nx">ctx</span><span class="o">:</span><span class="w"> </span><span class="kt">ExecutionContext</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -4224,28 +4224,28 @@
 <h2 id="shared-utility-apis">Shared Utility APIs<a class="headerlink" href="#shared-utility-apis" title="Permanent link">&para;</a></h2>
 <h3 id="generateidprefix-string-string"><code>generateId(prefix?: string): string</code><a class="headerlink" href="#generateidprefix-string-string" title="Permanent link">&para;</a></h3>
 <p>Located in <code>src/utils/ids.ts</code>. Generates a unique identifier using a timestamp and random segment, optionally prefixed.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">generateId</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">generateId</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
-<span class="nx">generateId</span><span class="p">();</span><span class="w">          </span><span class="c1">// &quot;1714000000000_k3j8f9d2x&quot;</span>
-<span class="nx">generateId</span><span class="p">(</span><span class="s1">&#39;conn&#39;</span><span class="p">);</span><span class="w">    </span><span class="c1">// &quot;conn_1714000000000_k3j8f9d2x&quot;</span>
-<span class="nx">generateId</span><span class="p">(</span><span class="s1">&#39;tui&#39;</span><span class="p">);</span><span class="w">     </span><span class="c1">// &quot;tui_1714000000000_k3j8f9d2x&quot;</span>
+<span class="nx">generateId</span><span class="p">();</span><span class="w">          </span><span class="c1">// "1714000000000_k3j8f9d2x"</span>
+<span class="nx">generateId</span><span class="p">(</span><span class="s1">'conn'</span><span class="p">);</span><span class="w">    </span><span class="c1">// "conn_1714000000000_k3j8f9d2x"</span>
+<span class="nx">generateId</span><span class="p">(</span><span class="s1">'tui'</span><span class="p">);</span><span class="w">     </span><span class="c1">// "tui_1714000000000_k3j8f9d2x"</span>
 </code></pre></div>
 <h3 id="sanitizeconfigwithenvconfig-envfield"><code>sanitizeConfigWithEnv(config, envField)</code><a class="headerlink" href="#sanitizeconfigwithenvconfig-envfield" title="Permanent link">&para;</a></h3>
 <p>Located in <code>src/utils/agentUtils.ts</code>. Returns a safe copy of an agent config object where environment variable values are replaced by their key names (preventing secrets from appearing in logs).</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">safeConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;environment&#39;</span><span class="p">);</span>
-<span class="c1">// { ...config, environment: [&#39;API_KEY&#39;, &#39;DB_PASSWORD&#39;] }  // values removed, keys retained</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">safeConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="s1">'environment'</span><span class="p">);</span>
+<span class="c1">// { ...config, environment: ['API_KEY', 'DB_PASSWORD'] }  // values removed, keys retained</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">safeElectronConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;env&#39;</span><span class="p">);</span>
-<span class="c1">// { ...config, env: [&#39;NODE_ENV&#39;, &#39;DISPLAY&#39;] }</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">safeElectronConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sanitizeConfigWithEnv</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="s1">'env'</span><span class="p">);</span>
+<span class="c1">// { ...config, env: ['NODE_ENV', 'DISPLAY'] }</span>
 </code></pre></div>
 <h3 id="validatedirectorydirpath-string-promisevoid"><code>validateDirectory(dirPath: string): Promise&lt;void&gt;</code><a class="headerlink" href="#validatedirectorydirpath-string-promisevoid" title="Permanent link">&para;</a></h3>
 <p>Located in <code>src/utils/fileUtils.ts</code>. Verifies that <code>dirPath</code> exists and is a directory. Throws if the path does not exist or is not a directory.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">validateDirectory</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">validateDirectory</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
-<span class="k">await</span><span class="w"> </span><span class="nx">validateDirectory</span><span class="p">(</span><span class="s1">&#39;./screenshots&#39;</span><span class="p">);</span>
-<span class="c1">// Throws: Error: Path &quot;./missing&quot; does not exist or is not a directory</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">validateDirectory</span><span class="p">(</span><span class="s1">'./screenshots'</span><span class="p">);</span>
+<span class="c1">// Throws: Error: Path "./missing" does not exist or is not a directory</span>
 </code></pre></div>
 <hr />
 <p>This API reference provides comprehensive documentation for all public interfaces in the Gadugi Agentic Test framework. For additional examples and advanced usage patterns, see the <a href="./examples/">examples directory</a> and <a href="./scenarios/">scenario samples</a>.</p>
@@ -4321,10 +4321,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

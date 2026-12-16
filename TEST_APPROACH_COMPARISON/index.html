@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2257,10 +2257,10 @@
 <h2 id="comparison-of-approaches">Comparison of Approaches<a class="headerlink" href="#comparison-of-approaches" title="Permanent link">&para;</a></h2>
 <h3 id="traditional-unit-testing">Traditional Unit Testing<a class="headerlink" href="#traditional-unit-testing" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Traditional approach</span>
-<span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;TUIAgent&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should spawn terminal&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">describe</span><span class="p">(</span><span class="s1">'TUIAgent'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'should spawn terminal'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TUIAgent</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">spawnTerminal</span><span class="p">(</span><span class="s1">&#39;bash&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">spawnTerminal</span><span class="p">(</span><span class="s1">'bash'</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">result</span><span class="p">).</span><span class="nx">toBeDefined</span><span class="p">();</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">});</span>
@@ -2272,28 +2272,28 @@
 - Misses ANSI parsing edge cases</p>
 <h3 id="our-agent-driven-e2e-testing">Our Agent-Driven E2E Testing<a class="headerlink" href="#our-agent-driven-e2e-testing" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Agent-driven approach</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;TUI</span><span class="nv"> </span><span class="s">Session</span><span class="nv"> </span><span class="s">Management</span><span class="nv"> </span><span class="s">Test&quot;</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"TUI</span><span class="nv"> </span><span class="s">Session</span><span class="nv"> </span><span class="s">Management</span><span class="nv"> </span><span class="s">Test"</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"tui-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"tui"</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Spawn</span><span class="nv"> </span><span class="s">Shell</span><span class="nv"> </span><span class="s">Session&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;spawn_terminal&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Spawn</span><span class="nv"> </span><span class="s">Shell</span><span class="nv"> </span><span class="s">Session"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"tui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"spawn_terminal"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;bash&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"bash"</span>
 <span class="w">      </span><span class="nt">inheritEnv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">expect</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">output_contains</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$&quot;</span>
+<span class="w">      </span><span class="nt">output_contains</span><span class="p">:</span><span class="w"> </span><span class="s">"$"</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Verify</span><span class="nv"> </span><span class="s">PATH</span><span class="nv"> </span><span class="s">Inheritance&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;send_input&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Verify</span><span class="nv"> </span><span class="s">PATH</span><span class="nv"> </span><span class="s">Inheritance"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"tui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"send_input"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;which</span><span class="nv"> </span><span class="s">node\n&quot;</span>
+<span class="w">      </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"which</span><span class="nv"> </span><span class="s">node\n"</span>
 <span class="w">    </span><span class="nt">expect</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">output_contains</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/node&quot;</span>
+<span class="w">      </span><span class="nt">output_contains</span><span class="p">:</span><span class="w"> </span><span class="s">"/node"</span>
 </code></pre></div>
 <p><strong>Advantages</strong>:
 - ✅ Tests real terminal spawning
@@ -2324,9 +2324,9 @@
 <p>Commit <code>16d1d3a</code> fixed: "TUIAgent inherit PATH from parent process"</p>
 <p>Without this fix, spawned terminals couldn't find commands like <code>node</code>, <code>ls</code>, <code>git</code>, etc.</p>
 <h3 id="traditional-test-limited">Traditional Test (Limited)<a class="headerlink" href="#traditional-test-limited" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should inherit PATH&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">it</span><span class="p">(</span><span class="s1">'should inherit PATH'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TUIAgent</span><span class="p">();</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">spawn</span><span class="p">(</span><span class="s1">&#39;bash&#39;</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">spawn</span><span class="p">(</span><span class="s1">'bash'</span><span class="p">);</span>
 <span class="w">  </span><span class="nx">expect</span><span class="p">(</span><span class="nx">session</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">PATH</span><span class="p">).</span><span class="nx">toContain</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">PATH</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -2335,23 +2335,23 @@
 - Terminal-specific PATH handling
 - Cross-platform differences</p>
 <h3 id="our-e2e-test-comprehensive">Our E2E Test (Comprehensive)<a class="headerlink" href="#our-e2e-test-comprehensive" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Verify</span><span class="nv"> </span><span class="s">PATH</span><span class="nv"> </span><span class="s">Inheritance&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;spawn_terminal&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Verify</span><span class="nv"> </span><span class="s">PATH</span><span class="nv"> </span><span class="s">Inheritance"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"tui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"spawn_terminal"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;bash&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"bash"</span>
 <span class="w">    </span><span class="nt">inheritEnv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">Command</span><span class="nv"> </span><span class="s">Discovery&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;send_input&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">Command</span><span class="nv"> </span><span class="s">Discovery"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"tui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"send_input"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;which</span><span class="nv"> </span><span class="s">node</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">ls</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">git\n&quot;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"which</span><span class="nv"> </span><span class="s">node</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">ls</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">git\n"</span>
 <span class="w">  </span><span class="nt">expect</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">output_contains_all</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;/node&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;/ls&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;/git&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/node"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/ls"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/git"</span>
 </code></pre></div>
 <p><strong>What it catches</strong>:
 - ✅ Commands are actually found
@@ -2363,23 +2363,23 @@
 <h3 id="bug-fix-undefined-steps-handling">Bug Fix: Undefined Steps Handling<a class="headerlink" href="#bug-fix-undefined-steps-handling" title="Permanent link">&para;</a></h3>
 <p><strong>Commit</strong>: <code>554a511</code> - Handle undefined steps in adapter</p>
 <p><strong>Traditional Approach</strong>:
-<div class="highlight"><pre><span></span><code><span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should handle undefined steps&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">it</span><span class="p">(</span><span class="s1">'should handle undefined steps'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ScenarioAdapter</span><span class="p">();</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">scenario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;test&#39;</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// no steps</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">scenario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'test'</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// no steps</span>
 <span class="w">  </span><span class="nx">expect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">adapter</span><span class="p">.</span><span class="nx">adapt</span><span class="p">(</span><span class="nx">scenario</span><span class="p">)).</span><span class="nx">not</span><span class="p">.</span><span class="nx">toThrow</span><span class="p">();</span>
 <span class="p">});</span>
 </code></pre></div></p>
 <p><strong>Our E2E Approach</strong>:
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">Steps&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;create_file&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Create</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">Steps"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"create_file"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">content</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">      </span><span class="no">name: &quot;No Steps Test&quot;</span>
-<span class="w">      </span><span class="no">description: &quot;Scenario without steps&quot;</span>
+<span class="w">      </span><span class="no">name: "No Steps Test"</span>
+<span class="w">      </span><span class="no">description: "Scenario without steps"</span>
 <span class="w">      </span><span class="no"># Missing: steps field</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Load</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">Steps&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;load_scenario&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Load</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">Steps"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"load_scenario"</span>
 <span class="w">  </span><span class="nt">expect</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">handled_gracefully</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">no_crash</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -2538,10 +2538,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

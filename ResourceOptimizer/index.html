@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2829,7 +2829,7 @@
 <span class="p">});</span>
 
 <span class="c1">// Automatic cleanup when memory pressure is detected</span>
-<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;memoryWarning&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'memoryWarning'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// Triggers automatic resource cleanup and garbage collection</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -2845,7 +2845,7 @@
 <span class="kd">const</span><span class="w"> </span><span class="nx">optimizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ResourceOptimizer</span><span class="p">(</span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="nx">processManager</span><span class="p">);</span>
 
 <span class="c1">// Automatic cleanup on shutdown</span>
-<span class="nx">process</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;exit&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">process</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'exit'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span>
 <span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">processManager</span><span class="p">.</span><span class="nx">shutdown</span><span class="p">();</span>
 <span class="p">});</span>
@@ -2881,7 +2881,7 @@
 </ul>
 <h2 id="usage-examples">Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
 <h3 id="basic-usage-fixes-memory-issue">Basic Usage (Fixes Memory Issue)<a class="headerlink" href="#basic-usage-fixes-memory-issue" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ResourceOptimizer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;gadugi-agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ResourceOptimizer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'gadugi-agentic-test'</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">optimizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ResourceOptimizer</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">pool</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxSize</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="w"> </span><span class="p">},</span>
@@ -2890,10 +2890,10 @@
 
 <span class="c1">// Instead of creating new terminals for each test</span>
 <span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">runTest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">acquireTerminal</span><span class="p">({</span><span class="w"> </span><span class="nx">shell</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/bin/bash&#39;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">acquireTerminal</span><span class="p">({</span><span class="w"> </span><span class="nx">shell</span><span class="o">:</span><span class="w"> </span><span class="s1">'/bin/bash'</span><span class="w"> </span><span class="p">});</span>
 <span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Run test...</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">terminal</span><span class="p">.</span><span class="nx">executeCommand</span><span class="p">(</span><span class="s1">&#39;echo &quot;test&quot;&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">terminal</span><span class="p">.</span><span class="nx">executeCommand</span><span class="p">(</span><span class="s1">'echo "test"'</span><span class="p">);</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">bufferId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">createBuffer</span><span class="p">(</span><span class="nx">output</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
 
 <span class="w">    </span><span class="c1">// Process results...</span>
@@ -2941,19 +2941,19 @@
 </code></pre></div>
 <h3 id="event-monitoring">Event Monitoring<a class="headerlink" href="#event-monitoring" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Monitor resource optimization events</span>
-<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;memoryWarning&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">usage</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'memoryWarning'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">usage</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Memory warning: </span><span class="si">${</span><span class="nx">usage</span><span class="p">.</span><span class="nx">heapUsed</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1024</span><span class="si">}</span><span class="sb">MB`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;resourceCreated&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kr">type</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'resourceCreated'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kr">type</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Created </span><span class="si">${</span><span class="kr">type</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;bufferRotated&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">count</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'bufferRotated'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">count</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Cleaned up </span><span class="si">${</span><span class="nx">count</span><span class="si">}</span><span class="sb"> old buffers`</span><span class="p">);</span>
 <span class="p">});</span>
 
-<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;gcTriggered&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">optimizer</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'gcTriggered'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Garbage collection triggered: </span><span class="si">${</span><span class="nx">reason</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -2986,7 +2986,7 @@
 <span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">releaseTerminal</span><span class="p">(</span><span class="nx">terminal</span><span class="p">);</span><span class="w"> </span><span class="c1">// Automatic pooling</span>
 </code></pre></div>
 <h3 id="with-test-frameworks">With Test Frameworks<a class="headerlink" href="#with-test-frameworks" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;Terminal Tests&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">describe</span><span class="p">(</span><span class="s1">'Terminal Tests'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">optimizer</span><span class="o">:</span><span class="w"> </span><span class="kt">ResourceOptimizer</span><span class="p">;</span>
 
 <span class="w">  </span><span class="nx">beforeAll</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -2997,7 +2997,7 @@
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span>
 <span class="w">  </span><span class="p">});</span>
 
-<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should run test efficiently&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'should run test efficiently'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">acquireTerminal</span><span class="p">(</span><span class="nx">testConfig</span><span class="p">);</span>
 <span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="c1">// Test implementation</span>
@@ -3025,7 +3025,7 @@
 <div class="highlight"><pre><span></span><code><span class="c1">// ✅ Good: Set realistic limits based on your environment</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">optimizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ResourceOptimizer</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">pool</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxSize</span><span class="o">:</span><span class="w"> </span><span class="kt">Math.min</span><span class="p">(</span><span class="nx">os</span><span class="p">.</span><span class="nx">cpus</span><span class="p">().</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">memory</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxHeapUsed</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;test&#39;</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">256</span><span class="o">*</span><span class="mf">1024</span><span class="o">*</span><span class="nx">1024</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">512</span><span class="o">*</span><span class="mf">1024</span><span class="o">*</span><span class="mf">1024</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">memory</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxHeapUsed</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'test'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">256</span><span class="o">*</span><span class="mf">1024</span><span class="o">*</span><span class="nx">1024</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">512</span><span class="o">*</span><span class="mf">1024</span><span class="o">*</span><span class="mf">1024</span><span class="w"> </span><span class="p">}</span>
 <span class="p">});</span>
 </code></pre></div>
 <h3 id="3-monitor-resource-usage">3. Monitor Resource Usage<a class="headerlink" href="#3-monitor-resource-usage" title="Permanent link">&para;</a></h3>
@@ -3033,7 +3033,7 @@
 <span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">getMetrics</span><span class="p">();</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">metrics</span><span class="p">.</span><span class="nx">memory</span><span class="p">.</span><span class="nx">heapUsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">THRESHOLD</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s1">&#39;High memory usage detected&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s1">'High memory usage detected'</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">},</span><span class="w"> </span><span class="mf">30000</span><span class="p">);</span>
 </code></pre></div>
@@ -3043,9 +3043,9 @@
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">optimizer</span><span class="p">.</span><span class="nx">acquireTerminal</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
 <span class="w">  </span><span class="c1">// Use terminal</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">&#39;acquisition timeout&#39;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'acquisition timeout'</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Handle pool exhaustion</span>
-<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">&#39;memory&#39;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'memory'</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Handle memory pressure</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -3162,10 +3162,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

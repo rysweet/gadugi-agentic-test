@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3095,15 +3095,15 @@ below it.</p>
 <span class="p">}</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="nx">AgentType</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">UI</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ui&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">CLI</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;cli&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">TUI</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;tui&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">API</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;api&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">WEBSOCKET</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;websocket&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">GITHUB</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;github&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">SYSTEM</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;system&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">COMPREHENSION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;comprehension&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">PRIORITY</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;priority&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">UI</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="s1">'ui'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">CLI</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">'cli'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">TUI</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">'tui'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">API</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s1">'api'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">WEBSOCKET</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s1">'websocket'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">GITHUB</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">'github'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">SYSTEM</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">'system'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">COMPREHENSION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'comprehension'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">PRIORITY</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s1">'priority'</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="tuiagent-srcagentstuiagentts">TUIAgent — <code>src/agents/TUIAgent.ts</code><a class="headerlink" href="#tuiagent-srcagentstuiagentts" title="Permanent link">&para;</a></h3>
@@ -3157,19 +3157,19 @@ test runs. Detects resource leaks and performance regressions against stored bas
 <p>PTY-based terminal manager wrapping <code>node-pty-prebuilt-multiarch</code>. Maintains an
 output buffer, emits typed events (<code>data</code>, <code>exit</code>, <code>error</code>, <code>ready</code>, <code>destroyed</code>),
 and integrates with <code>ProcessLifecycleManager</code> to prevent zombie processes.</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PtyTerminal</span><span class="p">({</span><span class="w"> </span><span class="nx">shell</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/bin/bash&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">cwd</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/tmp&#39;</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PtyTerminal</span><span class="p">({</span><span class="w"> </span><span class="nx">shell</span><span class="o">:</span><span class="w"> </span><span class="s1">'/bin/bash'</span><span class="p">,</span><span class="w"> </span><span class="nx">cwd</span><span class="o">:</span><span class="w"> </span><span class="s1">'/tmp'</span><span class="w"> </span><span class="p">});</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">terminal</span><span class="p">.</span><span class="nx">spawn</span><span class="p">();</span>
-<span class="nx">terminal</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="s1">&#39;ls -la\n&#39;</span><span class="p">);</span>
-<span class="nx">terminal</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">stdout</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="nx">chunk</span><span class="p">));</span>
+<span class="nx">terminal</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="s1">'ls -la\n'</span><span class="p">);</span>
+<span class="nx">terminal</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'data'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">stdout</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="nx">chunk</span><span class="p">));</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">terminal</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span>
 </code></pre></div>
 <h3 id="adaptivewaiter-srccoreadaptivewaiterts">AdaptiveWaiter — <code>src/core/AdaptiveWaiter.ts</code><a class="headerlink" href="#adaptivewaiter-srccoreadaptivewaiterts" title="Permanent link">&para;</a></h3>
 <p>Condition-based waiting with configurable backoff strategies. Replaces hard-coded
 <code>setTimeout</code> calls throughout the codebase.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">waitForOutput</span><span class="p">,</span><span class="w"> </span><span class="nx">delay</span><span class="p">,</span><span class="w"> </span><span class="nx">BackoffStrategy</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./core/AdaptiveWaiter&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">waitForOutput</span><span class="p">,</span><span class="w"> </span><span class="nx">delay</span><span class="p">,</span><span class="w"> </span><span class="nx">BackoffStrategy</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./core/AdaptiveWaiter'</span><span class="p">;</span>
 
-<span class="c1">// Wait until the terminal buffer contains &#39;ready&#39;</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">waitForOutput</span><span class="p">(</span><span class="nx">terminal</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;ready&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">10_000</span><span class="w"> </span><span class="p">});</span>
+<span class="c1">// Wait until the terminal buffer contains 'ready'</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">waitForOutput</span><span class="p">(</span><span class="nx">terminal</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">10_000</span><span class="w"> </span><span class="p">});</span>
 
 <span class="c1">// Pause for 500 ms</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">delay</span><span class="p">(</span><span class="mf">500</span><span class="p">);</span>
@@ -3199,12 +3199,12 @@ Used for regression passes, not smoke tests.</p>
 <h2 id="orchestrator">Orchestrator<a class="headerlink" href="#orchestrator" title="Permanent link">&para;</a></h2>
 <p><code>TestOrchestrator</code> is a thin facade that coordinates three focused sub-systems.</p>
 <div class="highlight"><pre><span></span><code>graph TD
-    CLI[&quot;CLI / runTests()&quot;] --&gt; Orchestrator
+    CLI["CLI / runTests()"] --&gt; Orchestrator
     Orchestrator --&gt; ScenarioRouter
     Orchestrator --&gt; SessionManager
     Orchestrator --&gt; ResultAggregator
 
-    ScenarioRouter --&gt; Registry[&quot;agentRegistry: Partial&amp;lt;Record&amp;lt;TestInterface, IAgent&amp;gt;&amp;gt;&quot;]
+    ScenarioRouter --&gt; Registry["agentRegistry: Partial&amp;lt;Record&amp;lt;TestInterface, IAgent&amp;gt;&amp;gt;"]
     Registry --&gt; TUIAgent
     Registry --&gt; CLIAgent
     Registry --&gt; ElectronUIAgent
@@ -3382,18 +3382,18 @@ re-exports from a focused sub-directory (<code>logging/</code>).</p>
 <p><code>src/lib.ts</code> is the side-effect-free programmatic entry point. It does not install
 signal handlers, process listeners, or Commander — those belong exclusively in
 <code>src/cli.ts</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">runTests</span><span class="p">,</span><span class="w"> </span><span class="nx">createDefaultConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">runTests</span><span class="p">,</span><span class="w"> </span><span class="nx">createDefaultConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="c1">// Minimal: run smoke suite with default config</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">runTests</span><span class="p">({</span><span class="w"> </span><span class="nx">suite</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;smoke&#39;</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">runTests</span><span class="p">({</span><span class="w"> </span><span class="nx">suite</span><span class="o">:</span><span class="w"> </span><span class="s1">'smoke'</span><span class="w"> </span><span class="p">});</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Passed: </span><span class="si">${</span><span class="nx">session</span><span class="p">.</span><span class="nx">summary</span><span class="p">.</span><span class="nx">passed</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">session</span><span class="p">.</span><span class="nx">summary</span><span class="p">.</span><span class="nx">total</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 
 <span class="c1">// Full options</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">runTests</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">configPath</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./config/test-config.yaml&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">suite</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;regression&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">scenarioFiles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;scenarios/login.yaml&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;scenarios/dashboard.yaml&#39;</span><span class="p">],</span>
-<span class="w">  </span><span class="nx">outputFile</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;results/run.json&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">configPath</span><span class="o">:</span><span class="w"> </span><span class="s1">'./config/test-config.yaml'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">suite</span><span class="o">:</span><span class="w"> </span><span class="s1">'regression'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scenarioFiles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'scenarios/login.yaml'</span><span class="p">,</span><span class="w"> </span><span class="s1">'scenarios/dashboard.yaml'</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">outputFile</span><span class="o">:</span><span class="w"> </span><span class="s1">'results/run.json'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">dryRun</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -3513,11 +3513,11 @@ agentic-test help      # Show help
 └── onAfterExecute()    ← optional hook: cleanup after step loop (finally block)
 </code></pre></div>
 <p><strong>Example: implementing a custom agent</strong></p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">ExecutionContext</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">OrchestratorScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">StepResult</span><span class="p">,</span><span class="w"> </span><span class="nx">TestStatus</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="p">,</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">,</span><span class="w"> </span><span class="nx">ExecutionContext</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">OrchestratorScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">StepResult</span><span class="p">,</span><span class="w"> </span><span class="nx">TestStatus</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@gadugi/agentic-test'</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">MyDatabaseAgent</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">BaseAgent</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;database-agent&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'database-agent'</span><span class="p">;</span>
 <span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AgentType</span><span class="p">.</span><span class="nx">CLI</span><span class="p">;</span>
 
 <span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">initialize</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -3599,10 +3599,10 @@ into focused sub-modules during the refactor:</p>
 only the public interface. Internal helpers are not exported. Consumers always import
 from the directory, never from individual files:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Correct</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TUIInputSimulator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./agents/tui&#39;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TUIInputSimulator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./agents/tui'</span><span class="p">;</span>
 
 <span class="c1">// Incorrect — bypasses the public surface</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TUIInputSimulator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./agents/tui/TUIInputSimulator&#39;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TUIInputSimulator</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./agents/tui/TUIInputSimulator'</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="single-responsibility">Single responsibility<a class="headerlink" href="#single-responsibility" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3625,8 +3625,8 @@ from the directory, never from individual files:</p>
     participant ResultAggregator
 
     User-&gt;&gt;CLI: agentic-test run --scenario login
-    CLI-&gt;&gt;lib.ts: runTests({ suite: &#39;smoke&#39; })
-    lib.ts-&gt;&gt;ScenarioLoader: loadTestScenarios([&#39;scenarios/login.yaml&#39;])
+    CLI-&gt;&gt;lib.ts: runTests({ suite: 'smoke' })
+    lib.ts-&gt;&gt;ScenarioLoader: loadTestScenarios(['scenarios/login.yaml'])
     ScenarioLoader--&gt;&gt;lib.ts: ScenarioDefinition[]
     lib.ts-&gt;&gt;Orchestrator: orchestrator.run(suite, files)
     Orchestrator-&gt;&gt;ScenarioLoader: load + filter for suite
@@ -3730,10 +3730,10 @@ imports and delegates to this canonical function; there is no private duplicate.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

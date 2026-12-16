@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2008,6 +2008,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        retries?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#timeout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2047,56 +2058,63 @@
 <hr />
 <p><a href="../../">@gadugi/agentic-test</a> / ExecutionContext</p>
 <h1 id="interface-executioncontext">Interface: ExecutionContext<a class="headerlink" href="#interface-executioncontext" title="Permanent link">&para;</a></h1>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L64">agents/cli/types.ts:64</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L64">agents/cli/types.ts:64</a></p>
 <p>Command execution context</p>
 <h2 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h2>
 <h3 id="args">args<a class="headerlink" href="#args" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>args</strong>: <code>string</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L68">agents/cli/types.ts:68</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L68">agents/cli/types.ts:68</a></p>
 <p>Command arguments</p>
 <hr />
 <h3 id="command">command<a class="headerlink" href="#command" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><strong>command</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L66">agents/cli/types.ts:66</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L66">agents/cli/types.ts:66</a></p>
 <p>Command to execute</p>
 <hr />
 <h3 id="cwd">cwd?<a class="headerlink" href="#cwd" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>cwd</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L70">agents/cli/types.ts:70</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L70">agents/cli/types.ts:70</a></p>
 <p>Working directory</p>
 <hr />
 <h3 id="env">env?<a class="headerlink" href="#env" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>env</strong>: <code>Record</code>\&lt;<code>string</code>, <code>string</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L72">agents/cli/types.ts:72</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L72">agents/cli/types.ts:72</a></p>
 <p>Environment variables</p>
 <hr />
 <h3 id="expectedexitcodes">expectedExitCodes?<a class="headerlink" href="#expectedexitcodes" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>expectedExitCodes</strong>: <code>number</code>[]</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L78">agents/cli/types.ts:78</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L78">agents/cli/types.ts:78</a></p>
 <p>Expected exit codes (default: [0])</p>
 <hr />
 <h3 id="input">input?<a class="headerlink" href="#input" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>input</strong>: <code>string</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L76">agents/cli/types.ts:76</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L76">agents/cli/types.ts:76</a></p>
 <p>Input data to send to process</p>
+<hr />
+<h3 id="retries">retries?<a class="headerlink" href="#retries" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>optional</code> <strong>retries</strong>: <code>number</code></p>
+</blockquote>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L80">agents/cli/types.ts:80</a></p>
+<p>Retries after a failed attempt; overrides retryConfig.maxRetries, and 0 means one attempt</p>
 <hr />
 <h3 id="timeout">timeout?<a class="headerlink" href="#timeout" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p><code>optional</code> <strong>timeout</strong>: <code>number</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/6c120657798995b1b53399a5acf3693d418a2d8b/src/agents/cli/types.ts#L74">agents/cli/types.ts:74</a></p>
+<p>Defined in: <a href="https://github.com/rysweet/gadugi-agentic-test/blob/cb5f7605f06aee1fbbfd8507c87ec77626812861/src/agents/cli/types.ts#L74">agents/cli/types.ts:74</a></p>
 <p>Timeout in milliseconds</p>
 
 
@@ -2169,10 +2187,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

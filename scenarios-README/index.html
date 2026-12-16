@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2534,9 +2534,9 @@
 <h2 id="scenario-file-structure">Scenario File Structure<a class="headerlink" href="#scenario-file-structure" title="Permanent link">&para;</a></h2>
 <p>Each YAML scenario file follows this standard structure:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Scenario metadata</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Descriptive</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Name&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Detailed</span><span class="nv"> </span><span class="s">description</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">scenario</span><span class="nv"> </span><span class="s">tests&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Descriptive</span><span class="nv"> </span><span class="s">Scenario</span><span class="nv"> </span><span class="s">Name"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Detailed</span><span class="nv"> </span><span class="s">description</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">scenario</span><span class="nv"> </span><span class="s">tests"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
 <span class="c1"># Test configuration</span>
 <span class="nt">config</span><span class="p">:</span>
@@ -2554,16 +2554,16 @@
 
 <span class="c1"># Agent definitions</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-type&quot;</span><span class="w">  </span><span class="c1"># ui, cli, system, websocket, database, api, network</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-type"</span><span class="w">  </span><span class="c1"># ui, cli, system, websocket, database, api, network</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># Agent-specific configuration</span>
 
 <span class="c1"># Test execution steps</span>
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Step</span><span class="nv"> </span><span class="s">Description&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;action-name&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Step</span><span class="nv"> </span><span class="s">Description"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"action-name"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># Action parameters</span>
 <span class="w">    </span><span class="nt">expect</span><span class="p">:</span>
@@ -2574,32 +2574,32 @@
 
 <span class="c1"># Validation assertions</span>
 <span class="nt">assertions</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Assertion</span><span class="nv"> </span><span class="s">Description&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;assertion-type&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Assertion</span><span class="nv"> </span><span class="s">Description"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"assertion-type"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># Assertion parameters</span>
 
 <span class="c1"># Cleanup actions</span>
 <span class="nt">cleanup</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Cleanup</span><span class="nv"> </span><span class="s">Description&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cleanup-action&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Cleanup</span><span class="nv"> </span><span class="s">Description"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"cleanup-action"</span>
 
 <span class="c1"># Metadata</span>
 <span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;tag1&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;tag2&quot;</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span>
-<span class="w">  </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;author-name&quot;</span>
-<span class="w">  </span><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ISO-date&quot;</span>
-<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ISO-date&quot;</span>
+<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"tag1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"tag2"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">"high"</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="s">"author-name"</span>
+<span class="w">  </span><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="s">"ISO-date"</span>
+<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">"ISO-date"</span>
 </code></pre></div>
 <h2 id="agent-types">Agent Types<a class="headerlink" href="#agent-types" title="Permanent link">&para;</a></h2>
 <h3 id="ui-agent-type-ui">UI Agent (<code>type: "ui"</code>)<a class="headerlink" href="#ui-agent-type-ui" title="Permanent link">&para;</a></h3>
 <p>Handles Electron application interactions via Playwright.</p>
 <p><strong>Configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">config</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">browser</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chromium&quot;</span><span class="w">     </span><span class="c1"># Browser engine</span>
+<span class="w">  </span><span class="nt">browser</span><span class="p">:</span><span class="w"> </span><span class="s">"chromium"</span><span class="w">     </span><span class="c1"># Browser engine</span>
 <span class="w">  </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">         </span><span class="c1"># Run with or without UI</span>
 <span class="w">  </span><span class="nt">viewport</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1280</span>
@@ -2619,9 +2619,9 @@
 <p>Executes command-line operations and system interactions.</p>
 <p><strong>Configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">config</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;bash&quot;</span><span class="w">           </span><span class="c1"># Shell to use</span>
-<span class="w">  </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/path/to/directory&quot;</span>
-<span class="w">  </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/path/to/directory&quot;</span><span class="w">  </span><span class="c1"># Scenario-compatible alias</span>
+<span class="w">  </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">"bash"</span><span class="w">           </span><span class="c1"># Shell to use</span>
+<span class="w">  </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/directory"</span>
+<span class="w">  </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/directory"</span><span class="w">  </span><span class="c1"># Scenario-compatible alias</span>
 <span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60000</span>
 <span class="w">  </span><span class="nt">capture_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">    </span><span class="c1"># Capture stdout/stderr</span>
 </code></pre></div></p>
@@ -2633,12 +2633,12 @@
 <p>Executes command-line test steps and validates stdout, stderr, exit codes, and timeouts.</p>
 <p><strong>Configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">config</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;bash&quot;</span>
-<span class="w">  </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/path/to/project&quot;</span><span class="w">  </span><span class="c1"># Canonical command cwd</span>
-<span class="w">  </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/path/to/project&quot;</span><span class="w">               </span><span class="c1"># Alias for scenario compatibility</span>
+<span class="w">  </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">"bash"</span>
+<span class="w">  </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/project"</span><span class="w">  </span><span class="c1"># Canonical command cwd</span>
+<span class="w">  </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">"/path/to/project"</span><span class="w">               </span><span class="c1"># Alias for scenario compatibility</span>
 <span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60000</span>
 <span class="w">  </span><span class="nt">environmentVars</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test&quot;</span>
+<span class="w">    </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="s">"test"</span>
 </code></pre></div></p>
 <p><strong>Common Actions:</strong>
 - <code>run</code> - Run a command and validate its output
@@ -2650,7 +2650,7 @@
 <p>Manages WebSocket connections and real-time communication.</p>
 <p><strong>Configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">config</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ws://localhost:3001&quot;</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">"ws://localhost:3001"</span>
 <span class="w">  </span><span class="nt">reconnect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 </code></pre></div></p>
@@ -2663,12 +2663,12 @@
 <p>Handles database operations and testing.</p>
 <p><strong>Configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">config</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;neo4j&quot;</span>
-<span class="w">  </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;localhost&quot;</span>
-<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;7687&quot;</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"neo4j"</span>
+<span class="w">  </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="s">"localhost"</span>
+<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="s">"7687"</span>
 <span class="w">  </span><span class="nt">auth</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;neo4j&quot;</span>
-<span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${NEO4J_PASSWORD}&quot;</span>
+<span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">"neo4j"</span>
+<span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">"${NEO4J_PASSWORD}"</span>
 <span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15000</span>
 </code></pre></div></p>
 <p><strong>Common Actions:</strong>
@@ -2703,8 +2703,8 @@
 <h3 id="format-structure">Format Structure<a class="headerlink" href="#format-structure" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-test-suite</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Suite-level description</span>
-<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span><span class="w">                              </span><span class="c1"># suite type: &quot;cli&quot; or &quot;tui&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span><span class="w">                              </span><span class="c1"># suite type: "cli" or "tui"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 <span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">smoke</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">install</span><span class="p p-Indicator">]</span>
 
 <span class="nt">application</span><span class="p">:</span>
@@ -2715,15 +2715,15 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">First test in the suite</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
-<span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo &quot;hello world&quot;</span>
-<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;hello</span><span class="nv"> </span><span class="s">world&quot;</span>
+<span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "hello world"</span>
+<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">"hello</span><span class="nv"> </span><span class="s">world"</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">second-test</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Second test in the suite</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm --version</span>
-<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w">             </span><span class="c1"># any non-error exit</span>
+<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">             </span><span class="c1"># any non-error exit</span>
 </code></pre></div>
 <h3 id="how-legacy-conversion-works">How Legacy Conversion Works<a class="headerlink" href="#how-legacy-conversion-works" title="Permanent link">&para;</a></h3>
 <p>When <code>ScenarioLoader.loadFromFile()</code> detects a <code>scenarios:</code> array at the top level, it converts <strong>every</strong> entry into a full <code>ScenarioDefinition</code>:</p>
@@ -2789,16 +2789,16 @@
 <div class="highlight"><pre><span></span><code><span class="c1"># Legacy format step:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo test --lib 2&gt;&amp;1 | tail -1</span>
-<span class="w">  </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok&quot;</span>
+<span class="w">  </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">"test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok"</span>
 
 <span class="c1"># Converts to TestStep:</span>
 <span class="c1"># {</span>
-<span class="c1">#   name: &quot;cargo test --lib 2&gt;&amp;1 | tail -1&quot;,</span>
-<span class="c1">#   agent: &quot;cli-agent&quot;,</span>
-<span class="c1">#   action: &quot;command&quot;,</span>
-<span class="c1">#   target: &quot;cargo test --lib 2&gt;&amp;1 | tail -1&quot;,</span>
-<span class="c1">#   expected: &quot;test result: ok&quot;,</span>
-<span class="c1">#   params: { command: &quot;cargo test --lib 2&gt;&amp;1 | tail -1&quot; },</span>
+<span class="c1">#   name: "cargo test --lib 2&gt;&amp;1 | tail -1",</span>
+<span class="c1">#   agent: "cli-agent",</span>
+<span class="c1">#   action: "command",</span>
+<span class="c1">#   target: "cargo test --lib 2&gt;&amp;1 | tail -1",</span>
+<span class="c1">#   expected: "test result: ok",</span>
+<span class="c1">#   params: { command: "cargo test --lib 2&gt;&amp;1 | tail -1" },</span>
 <span class="c1">#   timeout: 30000</span>
 <span class="c1"># }</span>
 </code></pre></div>
@@ -2867,14 +2867,14 @@ gadugi-test<span class="w"> </span>validate<span class="w"> </span>tests/scenari
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo test -p amplihack-utils --lib -- parse_node_major_version 2&gt;&amp;1 | tail -1</span>
-<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok&quot;</span>
+<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">"test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok"</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">empty-config-json-is-recovered</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Empty config.json triggers recovery instead of parse error</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo test -p amplihack-cli --lib -- empty_config_json_is_recovered 2&gt;&amp;1 | tail -1</span>
-<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok&quot;</span>
+<span class="w">        </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">"test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok"</span>
 </code></pre></div>
 <p>This file produces <strong>two</strong> <code>ScenarioDefinition</code> objects, each with a <code>cli-agent</code> and a single step with <code>action: 'command'</code>.</p>
 <h2 id="writing-new-scenarios">Writing New Scenarios<a class="headerlink" href="#writing-new-scenarios" title="Permanent link">&para;</a></h2>
@@ -2954,9 +2954,9 @@ gadugi-test<span class="w"> </span>validate<span class="w"> </span>tests/scenari
 <li>Update metadata when modifying scenarios</li>
 </ul>
 <h2 id="example-minimal-scenario">Example Minimal Scenario<a class="headerlink" href="#example-minimal-scenario" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Simple</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">Test&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Basic</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">interaction</span><span class="nv"> </span><span class="s">test&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Simple</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">Test"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Basic</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">interaction</span><span class="nv"> </span><span class="s">test"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
 <span class="nt">config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60000</span>
@@ -2968,47 +2968,47 @@ gadugi-test<span class="w"> </span>validate<span class="w"> </span>tests/scenari
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ELECTRON_APP_PATH</span>
 
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ui"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">browser</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chromium&quot;</span>
+<span class="w">      </span><span class="nt">browser</span><span class="p">:</span><span class="w"> </span><span class="s">"chromium"</span>
 <span class="w">      </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Launch</span><span class="nv"> </span><span class="s">App&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;launch_electron&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Launch</span><span class="nv"> </span><span class="s">App"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"launch_electron"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${ELECTRON_APP_PATH}&quot;</span>
+<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">"${ELECTRON_APP_PATH}"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20000</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Click</span><span class="nv"> </span><span class="s">Button&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Click</span><span class="nv"> </span><span class="s">Button"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;test-button&#39;]&quot;</span>
+<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='test-button']"</span>
 <span class="w">    </span><span class="nt">wait_for</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;result&#39;]&quot;</span>
-<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;visible&quot;</span>
+<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='result']"</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">"visible"</span>
 
 <span class="nt">assertions</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Result</span><span class="nv"> </span><span class="s">Displayed&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;element_visible&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Result</span><span class="nv"> </span><span class="s">Displayed"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"element_visible"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;result&#39;]&quot;</span>
+<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='result']"</span>
 
 <span class="nt">cleanup</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Close</span><span class="nv"> </span><span class="s">App&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;close_app&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Close</span><span class="nv"> </span><span class="s">App"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"close_app"</span>
 
 <span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;ui&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;simple&quot;</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;medium&quot;</span>
-<span class="w">  </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;developer&quot;</span>
-<span class="w">  </span><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2024-09-03T00:00:00Z&quot;</span>
+<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ui"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"simple"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">"medium"</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="s">"developer"</span>
+<span class="w">  </span><span class="nt">created</span><span class="p">:</span><span class="w"> </span><span class="s">"2024-09-03T00:00:00Z"</span>
 </code></pre></div>
 <h2 id="running-scenarios">Running Scenarios<a class="headerlink" href="#running-scenarios" title="Permanent link">&para;</a></h2>
 <p>Scenarios are executed by the TypeScript Agentic Testing System orchestrator. The system will:</p>
@@ -3027,106 +3027,106 @@ gadugi-test<span class="w"> </span>validate<span class="w"> </span>tests/scenari
 <p>Scenario command steps use one deterministic scenario-level working directory. During scenario execution, the CLI agent selects the first command-capable <code>type: "cli"</code> or <code>type: "system"</code> agent that defines a configured cwd; if none exists, it falls back to the first scenario agent of any type with cwd configuration. The selected cwd applies consistently to command steps executed through the scenario.</p>
 <p>Use <code>config.workingDirectory</code> for new scenarios. <code>config.cwd</code> is also supported as a scenario-compatible alias:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;repo-cli&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"repo-cli"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"cli"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./packages/app&quot;</span>
+<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"./packages/app"</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60000</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Run</span><span class="nv"> </span><span class="s">package</span><span class="nv"> </span><span class="s">tests&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;repo-cli&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Run</span><span class="nv"> </span><span class="s">package</span><span class="nv"> </span><span class="s">tests"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"repo-cli"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">test&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">test"</span>
 </code></pre></div>
 <p>The command above executes as if it were started from <code>./packages/app</code> because <code>repo-cli</code> is the first command-capable agent with cwd configuration.</p>
 <p><code>workingDirectory</code> takes precedence when both spellings are present:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;repo-cli&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"repo-cli"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"cli"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./ignored&quot;</span>
-<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./packages/app&quot;</span>
+<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">"./ignored"</span>
+<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"./packages/app"</span>
 </code></pre></div>
 <p>In this example, commands run from <code>./packages/app</code>.</p>
 <p>If neither <code>workingDirectory</code> nor <code>cwd</code> is configured, command execution uses the CLI agent's default working-directory behavior, which is normally the process working directory or the working directory supplied by the programmatic CLI agent configuration. Empty strings and non-string values are not treated as configured working directories; invalid paths are passed to command execution and fail explicitly instead of silently falling back.</p>
 <p>Per-command working-directory options, when supplied by the programmatic API, remain more specific than scenario-level configuration. Scenario-level <code>workingDirectory</code> and <code>cwd</code> provide the default cwd for command steps in that scenario.</p>
 <h4 id="tutorial-run-a-scenario-inside-a-project-subdirectory">Tutorial: run a scenario inside a project subdirectory<a class="headerlink" href="#tutorial-run-a-scenario-inside-a-project-subdirectory" title="Permanent link">&para;</a></h4>
 <p>Use a <code>cli</code> agent when the scenario is primarily validating a command-line workflow:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Package</span><span class="nv"> </span><span class="s">Build&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Build</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">app</span><span class="nv"> </span><span class="s">package</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">workspace</span><span class="nv"> </span><span class="s">directory&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Package</span><span class="nv"> </span><span class="s">Build"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">app</span><span class="nv"> </span><span class="s">package</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">workspace</span><span class="nv"> </span><span class="s">directory"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;app-cli&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"app-cli"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"cli"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./packages/app&quot;</span>
+<span class="w">      </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"./packages/app"</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120000</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Install</span><span class="nv"> </span><span class="s">dependencies&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;app-cli&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Install</span><span class="nv"> </span><span class="s">dependencies"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"app-cli"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">ci&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">ci"</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Build</span><span class="nv"> </span><span class="s">package&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;app-cli&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">package"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"app-cli"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build"</span>
 <span class="w">    </span><span class="nt">expect</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;exit_code&quot;</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"exit_code"</span>
 <span class="w">      </span><span class="nt">code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 </code></pre></div>
 <p>Use a <code>system</code> agent when command execution is part of a broader system-interaction scenario:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Repository</span><span class="nv"> </span><span class="s">Health</span><span class="nv"> </span><span class="s">Check&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Check</span><span class="nv"> </span><span class="s">generated</span><span class="nv"> </span><span class="s">files</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">repository</span><span class="nv"> </span><span class="s">root&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Repository</span><span class="nv"> </span><span class="s">Health</span><span class="nv"> </span><span class="s">Check"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Check</span><span class="nv"> </span><span class="s">generated</span><span class="nv"> </span><span class="s">files</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">repository</span><span class="nv"> </span><span class="s">root"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;system-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;system&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"system-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"system"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./fixtures/generated-repo&quot;</span>
+<span class="w">      </span><span class="nt">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">"./fixtures/generated-repo"</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span>
 
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;List</span><span class="nv"> </span><span class="s">generated</span><span class="nv"> </span><span class="s">files&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;system-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute_command&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"List</span><span class="nv"> </span><span class="s">generated</span><span class="nv"> </span><span class="s">files"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"system-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute_command"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;find</span><span class="nv"> </span><span class="s">.</span><span class="nv"> </span><span class="s">-maxdepth</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">-type</span><span class="nv"> </span><span class="s">f</span><span class="nv"> </span><span class="s">|</span><span class="nv"> </span><span class="s">sort&quot;</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"find</span><span class="nv"> </span><span class="s">.</span><span class="nv"> </span><span class="s">-maxdepth</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">-type</span><span class="nv"> </span><span class="s">f</span><span class="nv"> </span><span class="s">|</span><span class="nv"> </span><span class="s">sort"</span>
 <span class="w">    </span><span class="nt">expect</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;contains&quot;</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"contains"</span>
 <span class="w">      </span><span class="nt">patterns</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;./README.md&quot;</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"./README.md"</span>
 </code></pre></div>
 <h3 id="stable-scenario-ids">Stable Scenario IDs<a class="headerlink" href="#stable-scenario-ids" title="Permanent link">&para;</a></h3>
 <p>The <code>id</code> field in a scenario definition is now a deterministic slug derived from the scenario <code>name</code>. You do not need to set <code>id</code> manually — the framework generates a stable identifier from the name, so scenario IDs remain consistent across runs and across team members:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;CLI</span><span class="nv"> </span><span class="s">Smoke</span><span class="nv"> </span><span class="s">Test&quot;</span>
-<span class="c1"># id is automatically: &quot;cli-smoke-test&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"CLI</span><span class="nv"> </span><span class="s">Smoke</span><span class="nv"> </span><span class="s">Test"</span>
+<span class="c1"># id is automatically: "cli-smoke-test"</span>
 </code></pre></div>
 <p>Previously, each load generated a new UUID, which made cross-run comparisons unreliable.</p>
 <h3 id="agents-array-validation">Agents Array Validation<a class="headerlink" href="#agents-array-validation" title="Permanent link">&para;</a></h3>
 <p>The <code>agents</code> array is now validated on load. A scenario with an empty or missing <code>agents</code> field is rejected with a clear error message:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Valid — at least one agent required</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;system&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"cli-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"system"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;bash&quot;</span>
+<span class="w">      </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="s">"bash"</span>
 </code></pre></div>
 <p>Running a scenario with no agents defined will produce an error like:</p>
-<div class="highlight"><pre><span></span><code>ScenarioValidationError: scenario &quot;My Test&quot; must define at least one agent
+<div class="highlight"><pre><span></span><code>ScenarioValidationError: scenario "My Test" must define at least one agent
 </code></pre></div>
 <h3 id="package-name">Package Name<a class="headerlink" href="#package-name" title="Permanent link">&para;</a></h3>
 <p>All programmatic usage should import from <code>@gadugi/agentic-test</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">runScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">loadScenarios</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@gadugi/agentic-test&quot;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">runScenario</span><span class="p">,</span><span class="w"> </span><span class="nx">loadScenarios</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@gadugi/agentic-test"</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">scenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">loadScenarios</span><span class="p">(</span><span class="s2">&quot;./scenarios&quot;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">scenarios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">loadScenarios</span><span class="p">(</span><span class="s2">"./scenarios"</span><span class="p">);</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">runScenario</span><span class="p">(</span><span class="nx">scenarios</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span>
 </code></pre></div>
 <p>The CLI binary is <code>gadugi-test</code>:</p>
@@ -3223,10 +3223,10 @@ gadugi-test<span class="w"> </span>validate<span class="w"> </span>tests/scenari
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

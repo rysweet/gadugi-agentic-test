@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3036,8 +3036,8 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ryswe
 npm<span class="w"> </span>install
 
 <span class="c1"># 2. Set environment variables</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ELECTRON_APP_PATH</span><span class="o">=</span><span class="s2">&quot;/path/to/your/electron/app&quot;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_TOKEN</span><span class="o">=</span><span class="s2">&quot;your_github_token_optional&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ELECTRON_APP_PATH</span><span class="o">=</span><span class="s2">"/path/to/your/electron/app"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_TOKEN</span><span class="o">=</span><span class="s2">"your_github_token_optional"</span>
 
 <span class="c1"># 3. Run a sample test</span>
 npm<span class="w"> </span>run<span class="w"> </span>build
@@ -3108,50 +3108,50 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <p>Let's create your first test scenario step by step.</p>
 <h3 id="step-1-create-a-simple-yaml-test">Step 1: Create a Simple YAML Test<a class="headerlink" href="#step-1-create-a-simple-yaml-test" title="Permanent link">&para;</a></h3>
 <p>Create a file called <code>my-first-test.yaml</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;My</span><span class="nv"> </span><span class="s">First</span><span class="nv"> </span><span class="s">Gadugi</span><span class="nv"> </span><span class="s">Test&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;A</span><span class="nv"> </span><span class="s">simple</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">verify</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">application</span><span class="nv"> </span><span class="s">launches&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"My</span><span class="nv"> </span><span class="s">First</span><span class="nv"> </span><span class="s">Gadugi</span><span class="nv"> </span><span class="s">Test"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"A</span><span class="nv"> </span><span class="s">simple</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">verify</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">application</span><span class="nv"> </span><span class="s">launches"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
-<span class="c1"># Define the agents we&#39;ll use</span>
+<span class="c1"># Define the agents we'll use</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ui"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${ELECTRON_APP_PATH}&quot;</span>
+<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">"${ELECTRON_APP_PATH}"</span>
 <span class="w">      </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">screenshotConfig</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;only-on-failure&quot;</span>
-<span class="w">        </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./screenshots&quot;</span>
+<span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"only-on-failure"</span>
+<span class="w">        </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="s">"./screenshots"</span>
 
 <span class="c1"># Test steps</span>
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Launch</span><span class="nv"> </span><span class="s">Application&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;launch_electron&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Launch</span><span class="nv"> </span><span class="s">Application"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"launch_electron"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20000</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Take</span><span class="nv"> </span><span class="s">Initial</span><span class="nv"> </span><span class="s">Screenshot&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;screenshot&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Take</span><span class="nv"> </span><span class="s">Initial</span><span class="nv"> </span><span class="s">Screenshot"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"screenshot"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;app_launched&quot;</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"app_launched"</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Wait</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">Verify</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">Responsive&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;wait&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Wait</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">Verify</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">Responsive"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"wait"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2000</span>
 
 <span class="c1"># Clean up</span>
 <span class="nt">cleanup</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Close</span><span class="nv"> </span><span class="s">Application&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;close_app&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Close</span><span class="nv"> </span><span class="s">Application"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"close_app"</span>
 
 <span class="c1"># Test metadata</span>
 <span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;smoke&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;basic&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;launch&quot;</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span>
+<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"smoke"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"basic"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"launch"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">"high"</span>
 </code></pre></div>
 <h3 id="step-2-run-your-first-test">Step 2: Run Your First Test<a class="headerlink" href="#step-2-run-your-first-test" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Run the test</span>
@@ -3197,11 +3197,11 @@ Phase 4: Reporting ✅
 - Handles dialogs and multi-window scenarios
 - Real-time WebSocket monitoring</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Click</span><span class="nv"> </span><span class="s">Login</span><span class="nv"> </span><span class="s">Button&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Click</span><span class="nv"> </span><span class="s">Login</span><span class="nv"> </span><span class="s">Button"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;login-btn&#39;]&quot;</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='login-btn']"</span>
 </code></pre></div></p>
 <h3 id="cliagent">⌨️ CLIAgent<a class="headerlink" href="#cliagent" title="Permanent link">&para;</a></h3>
 <p><strong>What it does:</strong> Executes and monitors command-line operations
@@ -3211,11 +3211,11 @@ Phase 4: Reporting ✅
 - Handles interactive CLI sessions
 - Environment variable management</p>
 <p><strong>Example:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Run</span><span class="nv"> </span><span class="s">Build</span><span class="nv"> </span><span class="s">Command&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Run</span><span class="nv"> </span><span class="s">Build</span><span class="nv"> </span><span class="s">Command"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"cli-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60000</span>
 </code></pre></div></p>
 <h3 id="comprehensionagent">🧠 ComprehensionAgent<a class="headerlink" href="#comprehensionagent" title="Permanent link">&para;</a></h3>
@@ -3243,9 +3243,9 @@ Phase 4: Reporting ✅
 <h2 id="yaml-test-scenarios">YAML Test Scenarios<a class="headerlink" href="#yaml-test-scenarios" title="Permanent link">&para;</a></h2>
 <p>YAML scenarios are the heart of Gadugi. They're human-readable, version-controllable, and powerful.</p>
 <h3 id="basic-structure">Basic Structure<a class="headerlink" href="#basic-structure" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">Name&quot;</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;What</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">does&quot;</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">Name"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"What</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">does"</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
 
 <span class="c1"># Configuration</span>
 <span class="nt">config</span><span class="p">:</span>
@@ -3262,86 +3262,86 @@ Phase 4: Reporting ✅
 
 <span class="c1"># Agents to use</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui&quot;</span><span class="w">         </span><span class="c1"># or &quot;cli&quot;, &quot;websocket&quot;, etc.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ui"</span><span class="w">         </span><span class="c1"># or "cli", "websocket", etc.</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># Agent-specific config</span>
 
 <span class="c1"># Test steps</span>
 <span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Step</span><span class="nv"> </span><span class="s">Name&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;action_type&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Step</span><span class="nv"> </span><span class="s">Name"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"action_type"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># Action parameters</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span><span class="w">     </span><span class="c1"># Step timeout</span>
 
 <span class="c1"># Cleanup actions</span>
 <span class="nt">cleanup</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Cleanup</span><span class="nv"> </span><span class="s">Action&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent-name&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;close_app&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Cleanup</span><span class="nv"> </span><span class="s">Action"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"agent-name"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"close_app"</span>
 
 <span class="c1"># Test metadata</span>
 <span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;tag1&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;tag2&quot;</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span>
+<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"tag1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"tag2"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="s">"high"</span>
 </code></pre></div>
 <h3 id="advanced-features">Advanced Features<a class="headerlink" href="#advanced-features" title="Permanent link">&para;</a></h3>
 <h4 id="conditional-steps">Conditional Steps<a class="headerlink" href="#conditional-steps" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Check</span><span class="nv"> </span><span class="s">Login</span><span class="nv"> </span><span class="s">State&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;wait_for_element&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Check</span><span class="nv"> </span><span class="s">Login</span><span class="nv"> </span><span class="s">State"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"wait_for_element"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;user-menu&#39;]&quot;</span>
-<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;visible&quot;</span>
-<span class="w">  </span><span class="nt">on_failure</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;continue&quot;</span><span class="w">  </span><span class="c1"># Don&#39;t fail the whole test</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='user-menu']"</span>
+<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">"visible"</span>
+<span class="w">  </span><span class="nt">on_failure</span><span class="p">:</span><span class="w"> </span><span class="s">"continue"</span><span class="w">  </span><span class="c1"># Don't fail the whole test</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Login</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">Needed&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Login</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">Needed"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;login-btn&#39;]&quot;</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='login-btn']"</span>
 <span class="w">  </span><span class="nt">condition</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;previous_step_failed&quot;</span>
+<span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s">"previous_step_failed"</span>
 </code></pre></div>
 <h4 id="multi-agent-coordination">Multi-Agent Coordination<a class="headerlink" href="#multi-agent-coordination" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Start</span><span class="nv"> </span><span class="s">Background</span><span class="nv"> </span><span class="s">Process&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Start</span><span class="nv"> </span><span class="s">Background</span><span class="nv"> </span><span class="s">Process"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"cli-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">server&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">server"</span>
 <span class="w">    </span><span class="nt">background</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">While</span><span class="nv"> </span><span class="s">Server</span><span class="nv"> </span><span class="s">Runs&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;navigate&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">UI</span><span class="nv"> </span><span class="s">While</span><span class="nv"> </span><span class="s">Server</span><span class="nv"> </span><span class="s">Runs"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"navigate"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;http://localhost:3000&quot;</span>
-<span class="w">  </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Start</span><span class="nv"> </span><span class="s">Background</span><span class="nv"> </span><span class="s">Process&quot;</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">"http://localhost:3000"</span>
+<span class="w">  </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="s">"Start</span><span class="nv"> </span><span class="s">Background</span><span class="nv"> </span><span class="s">Process"</span>
 </code></pre></div>
 <h4 id="data-driven-tests">Data-Driven Tests<a class="headerlink" href="#data-driven-tests" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">Multiple</span><span class="nv"> </span><span class="s">Users&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;loop&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">Multiple</span><span class="nv"> </span><span class="s">Users"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"loop"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">data</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;admin&quot;</span>
-<span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;admin123&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user1&quot;</span>
-<span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user123&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">"admin"</span>
+<span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">"admin123"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="s">"user1"</span>
+<span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s">"user123"</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fill&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"fill"</span>
 <span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;username&#39;]&quot;</span>
-<span class="w">          </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${item.username}&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fill&quot;</span>
+<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='username']"</span>
+<span class="w">          </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"${item.username}"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"fill"</span>
 <span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;password&#39;]&quot;</span>
-<span class="w">          </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${item.password}&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='password']"</span>
+<span class="w">          </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"${item.password}"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;login&#39;]&quot;</span>
+<span class="w">          </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='login']"</span>
 </code></pre></div>
 <hr />
 <h2 id="running-tests">Running Tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>
@@ -3354,7 +3354,7 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"> </span>./tests/
 
 <span class="c1"># Run tests matching a pattern</span>
-npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"> </span><span class="s2">&quot;./tests/**/*smoke*.yaml&quot;</span>
+npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"> </span><span class="s2">"./tests/**/*smoke*.yaml"</span>
 </code></pre></div>
 <h3 id="test-suites">Test Suites<a class="headerlink" href="#test-suites" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Run predefined test suites</span>
@@ -3393,27 +3393,27 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <span class="w">  </span><span class="nx">timeoutMultiplier</span><span class="o">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
 
 <span class="w">  </span><span class="c1">// Logging</span>
-<span class="w">  </span><span class="nx">logLevel</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;info&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">logFile</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./logs/gadugi.log&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">logLevel</span><span class="o">:</span><span class="w"> </span><span class="s1">'info'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">logFile</span><span class="o">:</span><span class="w"> </span><span class="s1">'./logs/gadugi.log'</span><span class="p">,</span>
 
 <span class="w">  </span><span class="c1">// Artifacts</span>
-<span class="w">  </span><span class="nx">artifactDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./artifacts&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">screenshotDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">artifactDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">'./artifacts'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">screenshotDirectory</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">retainArtifacts</span><span class="o">:</span><span class="w"> </span><span class="mf">7</span><span class="p">,</span><span class="w"> </span><span class="c1">// days</span>
 
 <span class="w">  </span><span class="c1">// AI Integration</span>
-<span class="w">  </span><span class="nx">llmProvider</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;azure-openai&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">llmDeployment</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;gpt-4&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">llmProvider</span><span class="o">:</span><span class="w"> </span><span class="s1">'azure-openai'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">llmDeployment</span><span class="o">:</span><span class="w"> </span><span class="s1">'gpt-4'</span><span class="p">,</span>
 
 <span class="w">  </span><span class="c1">// GitHub Integration</span>
 <span class="w">  </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;your-org/your-repo&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">'your-org/your-repo'</span><span class="p">,</span>
 
 <span class="w">  </span><span class="c1">// Test Suites</span>
 <span class="w">  </span><span class="nx">suites</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s1">&#39;my-suite&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;smoke:&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;critical:&#39;</span><span class="p">],</span>
-<span class="w">    </span><span class="s1">&#39;api-tests&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;api:*&#39;</span><span class="p">],</span>
-<span class="w">    </span><span class="s1">&#39;ui-tests&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;ui:*&#39;</span><span class="p">]</span>
+<span class="w">    </span><span class="s1">'my-suite'</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'smoke:'</span><span class="p">,</span><span class="w"> </span><span class="s1">'critical:'</span><span class="p">],</span>
+<span class="w">    </span><span class="s1">'api-tests'</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'api:*'</span><span class="p">],</span>
+<span class="w">    </span><span class="s1">'ui-tests'</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'ui:*'</span><span class="p">]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -3429,7 +3429,7 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v3</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v3</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;18&#39;</span>
+<span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="s">'18'</span>
 
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install dependencies</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install</span>
@@ -3473,7 +3473,7 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <span class="k">RUN</span><span class="w"> </span>npx<span class="w"> </span>playwright<span class="w"> </span>install
 
 <span class="c"># Run tests</span>
-<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;gadugi-test&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;run&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;--ci&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;./tests/&quot;</span><span class="p">]</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"gadugi-test"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--ci"</span><span class="p">,</span><span class="w"> </span><span class="s2">"./tests/"</span><span class="p">]</span>
 </code></pre></div>
 <hr />
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
@@ -3511,40 +3511,40 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <li>
 <p><strong>Use Data-Testid Attributes</strong>
    <div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Good: Stable selector --&gt;</span>
-<span class="p">&lt;</span><span class="nt">button</span> <span class="na">data-testid</span><span class="o">=</span><span class="s">&quot;login-btn&quot;</span><span class="p">&gt;</span>Login<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">data-testid</span><span class="o">=</span><span class="s">"login-btn"</span><span class="p">&gt;</span>Login<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 
 <span class="cm">&lt;!-- Avoid: Fragile selectors --&gt;</span>
-<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;btn btn-primary&quot;</span><span class="p">&gt;</span>Login<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn btn-primary"</span><span class="p">&gt;</span>Login<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Leverage Environment Variables</strong>
    <div class="highlight"><pre><span></span><code><span class="nt">params</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${USER_EMAIL}&quot;</span><span class="w"> </span><span class="c1"># Use env vars for test data</span>
+<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"${USER_EMAIL}"</span><span class="w"> </span><span class="c1"># Use env vars for test data</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Screenshot Everything Important</strong>
-   <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Document</span><span class="nv"> </span><span class="s">Success</span><span class="nv"> </span><span class="s">State&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;screenshot&quot;</span>
+   <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Document</span><span class="nv"> </span><span class="s">Success</span><span class="nv"> </span><span class="s">State"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"screenshot"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;success_${timestamp}&quot;</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"success_${timestamp}"</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Use Meaningful Test Names</strong>
    <div class="highlight"><pre><span></span><code><span class="c1"># Good</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;User</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">valid</span><span class="nv"> </span><span class="s">credentials</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">access</span><span class="nv"> </span><span class="s">dashboard&quot;</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"User</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">valid</span><span class="nv"> </span><span class="s">credentials</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">access</span><span class="nv"> </span><span class="s">dashboard"</span>
 
 <span class="c1"># Avoid</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">1&quot;</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">1"</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Tag for Organization</strong>
    <div class="highlight"><pre><span></span><code><span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;auth&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;smoke&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;critical&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;api-v2&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"auth"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"smoke"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"critical"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"api-v2"</span><span class="p p-Indicator">]</span>
 </code></pre></div></p>
 </li>
 </ol>
@@ -3631,10 +3631,10 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

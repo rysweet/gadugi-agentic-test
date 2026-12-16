@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2438,17 +2438,17 @@
 - Detailed similarity scoring
 - Advanced reporting features</p>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./src/utils/screenshot&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./src/utils/screenshot'</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">baseDir</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;by-scenario&#39;</span>
+<span class="w">  </span><span class="nx">baseDir</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s1">'by-scenario'</span>
 <span class="p">});</span>
 
 <span class="c1">// Basic comparison</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">compareScreenshots</span><span class="p">(</span>
-<span class="w">  </span><span class="s1">&#39;./baseline.png&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./actual.png&#39;</span>
+<span class="w">  </span><span class="s1">'./baseline.png'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./actual.png'</span>
 <span class="p">);</span>
 
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Similarity: </span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">similarityPercentage</span><span class="si">}</span><span class="sb">%`</span><span class="p">);</span>
@@ -2465,7 +2465,7 @@
 <span class="w">  </span><span class="nx">baseline</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">actual</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;pixel-by-pixel&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'pixel-by-pixel'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.05</span><span class="p">,</span><span class="w"> </span><span class="c1">// 5% difference threshold</span>
 <span class="w">    </span><span class="nx">includeAA</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w">  </span><span class="c1">// Include antialiasing detection</span>
 <span class="w">  </span><span class="p">}</span>
@@ -2481,7 +2481,7 @@
 <span class="w">  </span><span class="nx">baseline</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">actual</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;perceptual&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'perceptual'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.1</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">);</span>
@@ -2496,7 +2496,7 @@
 <span class="w">  </span><span class="nx">baseline</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">actual</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;structural&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'structural'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.15</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">);</span>
@@ -2522,9 +2522,9 @@
 <span class="kd">const</span><span class="w"> </span><span class="nx">diffPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">createDiff</span><span class="p">(</span>
 <span class="w">  </span><span class="nx">baseline</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">actual</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./output/diff.png&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'./output/diff.png'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;pixel-by-pixel&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'pixel-by-pixel'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">showSideBySide</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w">  </span><span class="c1">// Shows baseline | actual | diff</span>
 <span class="w">    </span><span class="nx">colorOptions</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nx">removedColor</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">220</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">],</span><span class="w">   </span><span class="c1">// Crimson</span>
@@ -2538,23 +2538,23 @@
 <p>Process multiple screenshot comparisons:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">batchCompareScreenshots</span><span class="p">([</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Homepage&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">baseline</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots/home_baseline.png&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">actual</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots/home_actual.png&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;perceptual&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.05</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Homepage'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">baseline</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots/home_baseline.png'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">actual</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots/home_actual.png'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'perceptual'</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.05</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Login&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">baseline</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots/login_baseline.png&#39;</span><span class="p">,</span><span class="w"> </span>
-<span class="w">    </span><span class="nx">actual</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./screenshots/login_actual.png&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;pixel-by-pixel&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.02</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Login'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">baseline</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots/login_baseline.png'</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="nx">actual</span><span class="o">:</span><span class="w"> </span><span class="s1">'./screenshots/login_actual.png'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'pixel-by-pixel'</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.02</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">]);</span>
 
 <span class="c1">// Generate report</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">reportPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">generateComparisonReport</span><span class="p">(</span>
 <span class="w">  </span><span class="nx">results</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;./reports/comparison_report.json&#39;</span>
+<span class="w">  </span><span class="s1">'./reports/comparison_report.json'</span>
 <span class="p">);</span>
 </code></pre></div>
 <h2 id="multi-algorithm-scoring">Multi-Algorithm Scoring<a class="headerlink" href="#multi-algorithm-scoring" title="Permanent link">&para;</a></h2>
@@ -2584,32 +2584,32 @@
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">compareScreenshots</span><span class="p">(</span><span class="nx">baseline</span><span class="p">,</span><span class="w"> </span><span class="nx">actual</span><span class="p">);</span>
 
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">metadata</span><span class="p">.</span><span class="nx">resized</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Images were resized for comparison&#39;</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Baseline:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">metadata</span><span class="p">.</span><span class="nx">baselineSize</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Actual:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">metadata</span><span class="p">.</span><span class="nx">actualSize</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Images were resized for comparison'</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Baseline:'</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">metadata</span><span class="p">.</span><span class="nx">baselineSize</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Actual:'</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">metadata</span><span class="p">.</span><span class="nx">actualSize</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="integration-with-playwright">Integration with Playwright<a class="headerlink" href="#integration-with-playwright" title="Permanent link">&para;</a></h2>
 <p>Use with Playwright test scenarios:</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="p">,</span><span class="w"> </span><span class="nx">expect</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@playwright/test&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./utils/screenshot&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="p">,</span><span class="w"> </span><span class="nx">expect</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@playwright/test'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./utils/screenshot'</span><span class="p">;</span>
 
-<span class="nx">test</span><span class="p">(</span><span class="s1">&#39;visual regression test&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">test</span><span class="p">(</span><span class="s1">'visual regression test'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createScreenshotManager</span><span class="p">();</span>
 
-<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="s1">&#39;/dashboard&#39;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="s1">'/dashboard'</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// Capture current screenshot</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">capturePageScreenshot</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">scenarioId</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;dashboard-test&#39;</span>
+<span class="w">    </span><span class="nx">scenarioId</span><span class="o">:</span><span class="w"> </span><span class="s1">'dashboard-test'</span>
 <span class="w">  </span><span class="p">});</span>
 
 <span class="w">  </span><span class="c1">// Compare with baseline</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">screenshotManager</span><span class="p">.</span><span class="nx">compareScreenshots</span><span class="p">(</span>
-<span class="w">    </span><span class="s1">&#39;./baselines/dashboard.png&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'./baselines/dashboard.png'</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">current</span><span class="p">.</span><span class="nx">filePath</span><span class="p">,</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;perceptual&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">algorithm</span><span class="o">:</span><span class="w"> </span><span class="s1">'perceptual'</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">0.05</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">);</span>
@@ -2621,7 +2621,7 @@
 <h3 id="comparison-options">Comparison Options<a class="headerlink" href="#comparison-options" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">ComparisonOptions</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">threshold?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">        </span><span class="c1">// Similarity threshold (0-1)</span>
-<span class="w">  </span><span class="nx">algorithm?</span><span class="o">:</span><span class="w"> </span><span class="kt">DiffAlgorithm</span><span class="p">;</span><span class="w"> </span><span class="c1">// &#39;pixel-by-pixel&#39; | &#39;perceptual&#39; | &#39;structural&#39;</span>
+<span class="w">  </span><span class="nx">algorithm?</span><span class="o">:</span><span class="w"> </span><span class="kt">DiffAlgorithm</span><span class="p">;</span><span class="w"> </span><span class="c1">// 'pixel-by-pixel' | 'perceptual' | 'structural'</span>
 <span class="w">  </span><span class="nx">includeAA?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w">       </span><span class="c1">// Include antialiasing detection</span>
 <span class="w">  </span><span class="nx">colorOptions?</span><span class="o">:</span><span class="w"> </span><span class="kt">DiffColorOptions</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">createDiffImage?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="c1">// Generate diff image</span>
@@ -2685,25 +2685,25 @@
 <h2 id="report-format">Report Format<a class="headerlink" href="#report-format" title="Permanent link">&para;</a></h2>
 <p>Generated reports include:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;runId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;run_2025-01-01T12-00-00_abc123&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2025-01-01T12:00:00.000Z&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;totalComparisons&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;passed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;failed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;averageSimilarity&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">87.5</span>
+<span class="w">  </span><span class="nt">"runId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_2025-01-01T12-00-00_abc123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-01-01T12:00:00.000Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"totalComparisons"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"passed"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"failed"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"averageSimilarity"</span><span class="p">:</span><span class="w"> </span><span class="mf">87.5</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;results&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Homepage&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;matches&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;similarity&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">95.2</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;difference&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">4.8</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;algorithm&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;perceptual&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;diffImagePath&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/path/to/diff.png&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;resized&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;pixelCount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1920000</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;differentPixels&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">92160</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homepage"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"matches"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"similarity"</span><span class="p">:</span><span class="w"> </span><span class="mf">95.2</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"difference"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.8</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"perceptual"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"diffImagePath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/diff.png"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"resized"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"pixelCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"differentPixels"</span><span class="p">:</span><span class="w"> </span><span class="mi">92160</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -2780,10 +2780,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

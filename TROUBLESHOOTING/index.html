@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3741,7 +3741,7 @@ cat<span class="w"> </span>.env
 <li>
 <p><strong>Verify environment loading:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Test environment</span>
-node<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;require(&#39;dotenv&#39;).config(); console.log(process.env.ELECTRON_APP_PATH)&quot;</span>
+node<span class="w"> </span>-e<span class="w"> </span><span class="s2">"require('dotenv').config(); console.log(process.env.ELECTRON_APP_PATH)"</span>
 
 <span class="c1"># Check all Gadugi env vars</span>
 env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>GADUGI
@@ -3787,15 +3787,15 @@ env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<
 <span class="w">  </span><span class="p">},</span>
 
 <span class="w">  </span><span class="c1">// Avoid common mistakes:</span>
-<span class="w">  </span><span class="c1">// ❌ maxParallel: &quot;3&quot;        (string instead of number)</span>
+<span class="w">  </span><span class="c1">// ❌ maxParallel: "3"        (string instead of number)</span>
 <span class="w">  </span><span class="c1">// ❌ undefined: values       (undefined properties)</span>
-<span class="w">  </span><span class="c1">// ❌ typos: &#39;maxParralel&#39;    (typos in property names)</span>
+<span class="w">  </span><span class="c1">// ❌ typos: 'maxParralel'    (typos in property names)</span>
 
-<span class="w">  </span><span class="nx">logLevel</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;info&#39;</span><span class="p">,</span><span class="w"> </span><span class="c1">// ✅ Valid: &#39;error&#39;, &#39;warn&#39;, &#39;info&#39;, &#39;debug&#39;</span>
+<span class="w">  </span><span class="nx">logLevel</span><span class="o">:</span><span class="w"> </span><span class="s1">'info'</span><span class="p">,</span><span class="w"> </span><span class="c1">// ✅ Valid: 'error', 'warn', 'info', 'debug'</span>
 
 <span class="w">  </span><span class="nx">ui</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">ELECTRON_APP_PATH</span><span class="p">,</span><span class="w"> </span><span class="c1">// ✅ Dynamic values OK</span>
-<span class="w">    </span><span class="nx">headless</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">CI</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;true&#39;</span>
+<span class="w">    </span><span class="nx">headless</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">CI</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'true'</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">};</span>
 </code></pre></div></p>
@@ -3817,10 +3817,10 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>show-config
 - Screenshot directory creation errors</p>
 <p><strong>Solutions:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Use absolute paths in configuration</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ELECTRON_APP_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/dist/app.exe&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ELECTRON_APP_PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/dist/app.exe"</span>
 
 <span class="c1"># Verify file exists</span>
-ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ELECTRON_APP_PATH</span><span class="s2">&quot;</span>
+ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">"</span><span class="nv">$ELECTRON_APP_PATH</span><span class="s2">"</span>
 
 <span class="c1"># Check directory permissions</span>
 ls<span class="w"> </span>-ld<span class="w"> </span>./scenarios/
@@ -3842,44 +3842,44 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>./screenshots<span class=
 <li>
 <p><strong>Check executable path:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Verify file exists and is executable</span>
-ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">&quot;/path/to/your/app.exe&quot;</span>
-file<span class="w"> </span><span class="s2">&quot;/path/to/your/app.exe&quot;</span>
+ls<span class="w"> </span>-la<span class="w"> </span><span class="s2">"/path/to/your/app.exe"</span>
+file<span class="w"> </span><span class="s2">"/path/to/your/app.exe"</span>
 
 <span class="c1"># Test manual launch</span>
-<span class="s2">&quot;/path/to/your/app.exe&quot;</span><span class="w"> </span>--no-sandbox<span class="w"> </span>--disable-dev-shm-usage
+<span class="s2">"/path/to/your/app.exe"</span><span class="w"> </span>--no-sandbox<span class="w"> </span>--disable-dev-shm-usage
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Common launch arguments:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># In your scenario YAML</span>
 <span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ui"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${ELECTRON_APP_PATH}&quot;</span>
+<span class="w">      </span><span class="nt">executablePath</span><span class="p">:</span><span class="w"> </span><span class="s">"${ELECTRON_APP_PATH}"</span>
 <span class="w">      </span><span class="nt">args</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--no-sandbox&quot;</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--disable-dev-shm-usage&quot;</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--disable-gpu&quot;</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--disable-web-security&quot;</span><span class="w">  </span><span class="c1"># Only for testing</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--no-sandbox"</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--disable-dev-shm-usage"</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--disable-gpu"</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--disable-web-security"</span><span class="w">  </span><span class="c1"># Only for testing</span>
 <span class="w">      </span><span class="nt">launchTimeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Debug launch issues:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Enable Playwright debug logs</span>
-<span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DEBUG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;pw:*&#39;</span><span class="p">;</span>
+<span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DEBUG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pw:*'</span><span class="p">;</span>
 
 <span class="c1">// Capture launch errors</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">ELECTRON_APP_PATH</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;--enable-logging&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;--log-level=1&#39;</span><span class="p">]</span>
+<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'--enable-logging'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--log-level=1'</span><span class="p">]</span>
 <span class="p">});</span>
 
 <span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">launch</span><span class="p">();</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Launch failed:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Launch failed:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="w">  </span><span class="c1">// Check error.message for specific failure reasons</span>
 <span class="p">}</span>
 </code></pre></div></p>
@@ -3894,13 +3894,13 @@ file<span class="w"> </span><span class="s2">&quot;/path/to/your/app.exe&quot;</
 <ol>
 <li><strong>Use multiple selector strategies:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Instead of relying on one selector:</span>
-<span class="c1"># ❌ selector: &quot;#submit-btn&quot;</span>
+<span class="c1"># ❌ selector: "#submit-btn"</span>
 
 <span class="c1"># Use data-testid (recommended):</span>
-<span class="c1"># ✅ selector: &quot;[data-testid=&#39;submit-btn&#39;]&quot;</span>
+<span class="c1"># ✅ selector: "[data-testid='submit-btn']"</span>
 
 <span class="c1"># Or use text-based selectors:</span>
-<span class="c1"># ✅ selector: &quot;button:has-text(&#39;Submit&#39;)&quot;</span>
+<span class="c1"># ✅ selector: "button:has-text('Submit')"</span>
 
 <span class="c1"># Or use multiple fallback strategies in code:</span>
 </code></pre></div></li>
@@ -3914,48 +3914,48 @@ file<span class="w"> </span><span class="s2">&quot;/path/to/your/app.exe&quot;</
 <span class="w">      </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// Try next selector</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
-<span class="w">  </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`None of the selectors worked: </span><span class="si">${</span><span class="nx">selectors</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">&#39;, &#39;</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`None of the selectors worked: </span><span class="si">${</span><span class="nx">selectors</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Usage</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">robustClick</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="s1">&#39;[data-testid=&quot;submit-btn&quot;]&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;#submit-btn&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;button:has-text(&quot;Submit&quot;)&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">&#39;.submit-button&#39;</span>
+<span class="w">  </span><span class="s1">'[data-testid="submit-btn"]'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#submit-btn'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'button:has-text("Submit")'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'.submit-button'</span>
 <span class="p">]);</span>
 </code></pre></div>
 <ol>
 <li>
 <p><strong>Add explicit waits:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Wait</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Element</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">Load&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;wait_for_element&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Wait</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Element</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">Load"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"wait_for_element"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;submit-btn&#39;]&quot;</span>
-<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;visible&quot;</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='submit-btn']"</span>
+<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">"visible"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Click</span><span class="nv"> </span><span class="s">Submit&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Click</span><span class="nv"> </span><span class="s">Submit"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;submit-btn&#39;]&quot;</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='submit-btn']"</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Debug selectors:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Add to your test scenarios</span>
-<span class="o">-</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Debug Available Elements&quot;</span>
-<span class="w">  </span><span class="nx">agent</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;evaluate&quot;</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Debug Available Elements"</span>
+<span class="w">  </span><span class="nx">agent</span><span class="o">:</span><span class="w"> </span><span class="s2">"ui-agent"</span>
+<span class="w">  </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s2">"evaluate"</span>
 <span class="w">  </span><span class="nx">params</span><span class="o">:</span>
 <span class="w">    </span><span class="nx">expression</span><span class="o">:</span><span class="w"> </span><span class="o">|</span>
-<span class="w">      </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">&#39;button&#39;</span><span class="p">)).</span><span class="nx">map</span><span class="p">(</span><span class="nx">btn</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">      </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'button'</span><span class="p">)).</span><span class="nx">map</span><span class="p">(</span><span class="nx">btn</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
 <span class="w">        </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">textContent</span><span class="p">,</span>
 <span class="w">        </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span>
 <span class="w">        </span><span class="nx">classes</span><span class="o">:</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">className</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">testId</span><span class="o">:</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">&#39;data-testid&#39;</span><span class="p">)</span>
+<span class="w">        </span><span class="nx">testId</span><span class="o">:</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'data-testid'</span><span class="p">)</span>
 <span class="w">      </span><span class="p">}))</span>
 </code></pre></div></p>
 </li>
@@ -3979,27 +3979,27 @@ df<span class="w"> </span>-h<span class="w"> </span>.
 <li>
 <p><strong>Configure screenshot settings:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"ui"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">screenshotConfig</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="w">  </span><span class="c1"># or &quot;only-on-failure&quot;, &quot;off&quot;</span>
-<span class="w">        </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./screenshots&quot;</span>
+<span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"on"</span><span class="w">  </span><span class="c1"># or "only-on-failure", "off"</span>
+<span class="w">        </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="s">"./screenshots"</span>
 <span class="w">        </span><span class="nt">fullPage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Debug screenshot capture:</strong>
 <div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">screenshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">&#39;debug-capture&#39;</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Screenshot saved:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">screenshot</span><span class="p">.</span><span class="nx">filePath</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">screenshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">'debug-capture'</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Screenshot saved:'</span><span class="p">,</span><span class="w"> </span><span class="nx">screenshot</span><span class="p">.</span><span class="nx">filePath</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// Verify file exists</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">fs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">&#39;fs&#39;</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">fs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'fs'</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">statSync</span><span class="p">(</span><span class="nx">screenshot</span><span class="p">.</span><span class="nx">filePath</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;File size:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">stats</span><span class="p">.</span><span class="nx">size</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;bytes&#39;</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'File size:'</span><span class="p">,</span><span class="w"> </span><span class="nx">stats</span><span class="p">.</span><span class="nx">size</span><span class="p">,</span><span class="w"> </span><span class="s1">'bytes'</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Screenshot failed:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Screenshot failed:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></p>
 </li>
@@ -4014,22 +4014,22 @@ df<span class="w"> </span>-h<span class="w"> </span>.
 <ol>
 <li>
 <p><strong>Adjust timeouts:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Long</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">Command&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Long</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">Command"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"cli-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"npm</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">build"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300000</span><span class="w">  </span><span class="c1"># 5 minutes</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Handle interactive prompts:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// For interactive commands</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">startInteractiveSession</span><span class="p">(</span><span class="s1">&#39;npm init&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">&#39;package name:&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">&#39;my-package&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">&#39;version:&#39;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">&#39;1.0.0&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cliAgent</span><span class="p">.</span><span class="nx">startInteractiveSession</span><span class="p">(</span><span class="s1">'npm init'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">'package name:'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">'my-package'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="s1">'version:'</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="s1">'1.0.0'</span><span class="p">);</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
 </code></pre></div></p>
 </li>
@@ -4051,15 +4051,15 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>--wait<span class="o
 <ol>
 <li>
 <p><strong>Explicit environment setup:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Command</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">Environment&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cli-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;execute&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Command</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">Environment"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"cli-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"execute"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;node</span><span class="nv"> </span><span class="s">--version&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"node</span><span class="nv"> </span><span class="s">--version"</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">PATH</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${PATH}:/usr/local/bin&quot;</span>
-<span class="w">      </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test&quot;</span>
-<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;./my-project&quot;</span>
+<span class="w">      </span><span class="nt">PATH</span><span class="p">:</span><span class="w"> </span><span class="s">"${PATH}:/usr/local/bin"</span>
+<span class="w">      </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="s">"test"</span>
+<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"./my-project"</span>
 </code></pre></div></p>
 </li>
 <li>
@@ -4088,9 +4088,9 @@ Update to the latest version. The converter now correctly maps <code>type: comma
 <span class="nt">steps</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm test</span>
-<span class="w">    </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok&quot;</span>
+<span class="w">    </span><span class="nt">expected_output</span><span class="p">:</span><span class="w"> </span><span class="s">"test</span><span class="nv"> </span><span class="s">result:</span><span class="nv"> </span><span class="s">ok"</span>
 
-<span class="c1"># ❌ These will not work — no &#39;command&#39; field</span>
+<span class="c1"># ❌ These will not work — no 'command' field</span>
 <span class="nt">steps</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run</span>
@@ -4130,21 +4130,21 @@ Update to the latest version and ensure your scenario file has <code>type: cli</
 <p><strong>CI-specific configuration:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># .github/workflows/test.yml</span>
 <span class="nt">env</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">GADUGI_HEADLESS</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;true&quot;</span>
-<span class="w">  </span><span class="nt">GADUGI_TIMEOUT_MULTIPLIER</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2.0&quot;</span>
-<span class="w">  </span><span class="nt">GADUGI_PARALLEL_AGENTS</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span><span class="w">  </span><span class="c1"># Reduce for CI</span>
+<span class="w">  </span><span class="nt">GADUGI_HEADLESS</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+<span class="w">  </span><span class="nt">GADUGI_TIMEOUT_MULTIPLIER</span><span class="p">:</span><span class="w"> </span><span class="s">"2.0"</span>
+<span class="w">  </span><span class="nt">GADUGI_PARALLEL_AGENTS</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span><span class="w">  </span><span class="c1"># Reduce for CI</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Robust wait strategies:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Instead of fixed waits:</span>
-<span class="c1"># ❌ action: &quot;wait&quot;</span>
+<span class="c1"># ❌ action: "wait"</span>
 <span class="c1">#    params: { duration: 1000 }</span>
 
 <span class="c1"># Use condition-based waits:</span>
-<span class="c1"># ✅ action: &quot;wait_for_element&quot;</span>
+<span class="c1"># ✅ action: "wait_for_element"</span>
 <span class="c1">#    params:</span>
-<span class="c1">#      selector: &quot;[data-testid=&#39;loaded&#39;]&quot;</span>
+<span class="c1">#      selector: "[data-testid='loaded']"</span>
 <span class="c1">#      timeout: 30000</span>
 </code></pre></div></p>
 </li>
@@ -4169,29 +4169,29 @@ Update to the latest version and ensure your scenario file has <code>type: cli</
 <ol>
 <li>
 <p><strong>Add stability checks:</strong>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Wait</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Stability&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;wait_for_element&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Wait</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Stability"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"wait_for_element"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;content&#39;]&quot;</span>
-<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;visible&quot;</span>
+<span class="w">    </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='content']"</span>
+<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">"visible"</span>
 
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Verify</span><span class="nv"> </span><span class="s">Content</span><span class="nv"> </span><span class="s">Loaded&quot;</span>
-<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;wait_for_function&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Verify</span><span class="nv"> </span><span class="s">Content</span><span class="nv"> </span><span class="s">Loaded"</span>
+<span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"wait_for_function"</span>
 <span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;document.querySelectorAll(&#39;[data-loading]&#39;).length</span><span class="nv"> </span><span class="s">===</span><span class="nv"> </span><span class="s">0&quot;</span>
+<span class="w">    </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"document.querySelectorAll('[data-loading]').length</span><span class="nv"> </span><span class="s">===</span><span class="nv"> </span><span class="s">0"</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Retry failed steps:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">steps</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Flaky</span><span class="nv"> </span><span class="s">Operation&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;click&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Flaky</span><span class="nv"> </span><span class="s">Operation"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"click"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;submit&#39;]&quot;</span>
+<span class="w">      </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='submit']"</span>
 <span class="w">    </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">    </span><span class="nt">continueOnFailure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div></p>
@@ -4200,12 +4200,12 @@ Update to the latest version and ensure your scenario file has <code>type: cli</
 <p><strong>Debug flaky tests:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Run test multiple times</span>
 <span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..10<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Run </span><span class="nv">$i</span><span class="s2">&quot;</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Run </span><span class="nv">$i</span><span class="s2">"</span>
 <span class="w">  </span>npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"> </span>flaky-test.yaml
 <span class="k">done</span>
 
 <span class="c1"># Capture more screenshots</span>
-<span class="c1"># Set mode to &quot;on&quot; for flaky tests</span>
+<span class="c1"># Set mode to "on" for flaky tests</span>
 </code></pre></div></p>
 </li>
 </ol>
@@ -4219,15 +4219,15 @@ Update to the latest version and ensure your scenario file has <code>type: cli</
 <li>
 <p><strong>Enable cleanup:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">cleanup</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Close</span><span class="nv"> </span><span class="s">Application&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;close_app&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Close</span><span class="nv"> </span><span class="s">Application"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"close_app"</span>
 
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Clear</span><span class="nv"> </span><span class="s">Cache&quot;</span>
-<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ui-agent&quot;</span>
-<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;evaluate&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Clear</span><span class="nv"> </span><span class="s">Cache"</span>
+<span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="s">"ui-agent"</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate"</span>
 <span class="w">    </span><span class="nt">params</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;window.gc</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">window.gc()&quot;</span>
+<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"window.gc</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">window.gc()"</span>
 </code></pre></div></p>
 </li>
 <li>
@@ -4243,7 +4243,7 @@ Update to the latest version and ensure your scenario file has <code>type: cli</
 <li>
 <p><strong>Monitor memory usage:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Monitor during test execution</span>
-watch<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s1">&#39;ps aux | grep gadugi&#39;</span>
+watch<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s1">'ps aux | grep gadugi'</span>
 
 <span class="c1"># Or use built-in monitoring</span>
 npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"> </span>--monitor-memory<span class="w"> </span>./tests/
@@ -4262,30 +4262,30 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>run<span class="w"
 <li>
 <p><strong>Optimize selectors:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Fast selectors (use these):</span>
-<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[data-testid=&#39;element&#39;]&quot;</span><span class="w">    </span><span class="c1"># ✅ Fast</span>
-<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;#unique-id&quot;</span><span class="w">                 </span><span class="c1"># ✅ Fast</span>
+<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"[data-testid='element']"</span><span class="w">    </span><span class="c1"># ✅ Fast</span>
+<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"#unique-id"</span><span class="w">                 </span><span class="c1"># ✅ Fast</span>
 
 <span class="c1"># Slow selectors (avoid these):</span>
-<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;div</span><span class="nv"> </span><span class="s">&gt;</span><span class="nv"> </span><span class="s">span:nth-child(3)&quot;</span><span class="w">    </span><span class="c1"># ❌ Slow</span>
-<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;//div[contains(@class,&#39;x&#39;)]&quot;</span><span class="w"> </span><span class="c1"># ❌ Very slow XPath</span>
+<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"div</span><span class="nv"> </span><span class="s">&gt;</span><span class="nv"> </span><span class="s">span:nth-child(3)"</span><span class="w">    </span><span class="c1"># ❌ Slow</span>
+<span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="s">"//div[contains(@class,'x')]"</span><span class="w"> </span><span class="c1"># ❌ Very slow XPath</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Reduce screenshot frequency:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">screenshotConfig</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;only-on-failure&quot;</span><span class="w">  </span><span class="c1"># Instead of &quot;on&quot;</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"only-on-failure"</span><span class="w">  </span><span class="c1"># Instead of "on"</span>
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>Optimize wait strategies:</strong>
-<div class="highlight"><pre><span></span><code><span class="c1"># Don&#39;t use fixed delays</span>
-<span class="c1"># ❌ action: &quot;wait&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Don't use fixed delays</span>
+<span class="c1"># ❌ action: "wait"</span>
 <span class="c1">#    params: { duration: 5000 }</span>
 
 <span class="c1"># Use smart waits</span>
-<span class="c1"># ✅ action: &quot;wait_for_element&quot;</span>
+<span class="c1"># ✅ action: "wait_for_element"</span>
 <span class="c1">#    params:</span>
-<span class="c1">#      selector: &quot;[data-loaded=&#39;true&#39;]&quot;</span>
+<span class="c1">#      selector: "[data-loaded='true']"</span>
 <span class="c1">#      timeout: 5000</span>
 </code></pre></div></p>
 </li>
@@ -4342,7 +4342,7 @@ find<span class="w"> </span>./logs<span class="w"> </span>-mtime<span class="w">
 <li>
 <p><strong>Verify token permissions:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Test GitHub token</span>
-curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: token </span><span class="nv">$GITHUB_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: token </span><span class="nv">$GITHUB_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>https://api.github.com/user
 
 <span class="c1"># Check required scopes: repo, issues</span>
@@ -4353,8 +4353,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Aut
 <div class="highlight"><pre><span></span><code><span class="c1">// gadugi.config.js</span>
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">github</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;owner/repo&#39;</span><span class="p">,</span><span class="w">  </span><span class="c1">// ✅ Correct format</span>
-<span class="w">    </span><span class="c1">// repository: &#39;https://github.com/owner/repo&#39;, // ❌ Wrong</span>
+<span class="w">    </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="s1">'owner/repo'</span><span class="p">,</span><span class="w">  </span><span class="c1">// ✅ Correct format</span>
+<span class="w">    </span><span class="c1">// repository: 'https://github.com/owner/repo', // ❌ Wrong</span>
 <span class="w">    </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">GITHUB_TOKEN</span>
 <span class="w">  </span><span class="p">}</span>
@@ -4365,7 +4365,7 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Aut
 <p><strong>Handle rate limiting:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Reduce issue creation frequency</span>
 <span class="nx">github</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;production&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">createIssues</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'production'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">rateLimit</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">requestsPerHour</span><span class="o">:</span><span class="w"> </span><span class="mf">100</span>
 <span class="w">  </span><span class="p">}</span>
@@ -4392,10 +4392,10 @@ netstat<span class="w"> </span>-an<span class="w"> </span><span class="p">|</spa
 <li>
 <p><strong>Configure connection properly:</strong>
 <div class="highlight"><pre><span></span><code><span class="nt">agents</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;websocket-agent&quot;</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;websocket&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"websocket-agent"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"websocket"</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ws://localhost:3001&quot;</span>
+<span class="w">      </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">"ws://localhost:3001"</span>
 <span class="w">      </span><span class="nt">reconnectAttempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">      </span><span class="nt">reconnectDelay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2000</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
@@ -4404,14 +4404,14 @@ netstat<span class="w"> </span>-an<span class="w"> </span><span class="p">|</spa
 <li>
 <p><strong>Debug connection issues:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Enable WebSocket debugging</span>
-<span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DEBUG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;socket.io-client:*&#39;</span><span class="p">;</span>
+<span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DEBUG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'socket.io-client:*'</span><span class="p">;</span>
 
 <span class="c1">// Test connection programmatically</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">&#39;socket.io-client&#39;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">io</span><span class="p">(</span><span class="s1">&#39;ws://localhost:3001&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'socket.io-client'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">io</span><span class="p">(</span><span class="s1">'ws://localhost:3001'</span><span class="p">);</span>
 
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;connect&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Connected&#39;</span><span class="p">));</span>
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;connect_error&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Connection error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'connect'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Connected'</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'connect_error'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Connection error:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
 </code></pre></div></p>
 </li>
 </ol>
@@ -4421,8 +4421,8 @@ netstat<span class="w"> </span>-an<span class="w"> </span><span class="p">|</spa
 <h4 id="issue-path-separator-problems">Issue: Path Separator Problems<a class="headerlink" href="#issue-path-separator-problems" title="Permanent link">&para;</a></h4>
 <p><strong>Solutions:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Use path.join() for cross-platform paths</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">&#39;path&#39;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">configPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="nx">__dirname</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;config&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;gadugi.config.js&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'path'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">configPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="nx">__dirname</span><span class="p">,</span><span class="w"> </span><span class="s1">'config'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gadugi.config.js'</span><span class="p">);</span>
 
 <span class="c1">// Or use forward slashes (works on Windows)</span>
 <span class="nx">ELECTRON_APP_PATH</span><span class="o">=</span><span class="nx">C</span><span class="o">:</span><span class="err">/Program Files/MyApp/app.exe</span>
@@ -4451,7 +4451,7 @@ chmod<span class="w"> </span>+x<span class="w"> </span>/path/to/your/app
 sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span><span class="k">$(</span>whoami<span class="k">)</span><span class="w"> </span>/path/to/project
 
 <span class="c1"># Add to PATH if needed</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/usr/local/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/usr/local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div></p>
 <h3 id="linux-specific-issues">Linux-Specific Issues<a class="headerlink" href="#linux-specific-issues" title="Permanent link">&para;</a></h3>
 <h4 id="issue-missing-display-server">Issue: Missing Display Server<a class="headerlink" href="#issue-missing-display-server" title="Permanent link">&para;</a></h4>
@@ -4500,12 +4500,12 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 <span class="w">    </span>ttf-freefont
 
 <span class="c"># Set Chrome path</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_BIN</span><span class="o">=</span><span class="s2">&quot;/usr/bin/chromium-browser&quot;</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_PATH</span><span class="o">=</span><span class="s2">&quot;/usr/bin/chromium-browser&quot;</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_BIN</span><span class="o">=</span><span class="s2">"/usr/bin/chromium-browser"</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_PATH</span><span class="o">=</span><span class="s2">"/usr/bin/chromium-browser"</span>
 
 <span class="c"># Disable Chrome sandbox</span>
 <span class="k">ENV</span><span class="w"> </span><span class="nv">GADUGI_HEADLESS</span><span class="o">=</span><span class="nb">true</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_ARGS</span><span class="o">=</span><span class="s2">&quot;--no-sandbox --disable-dev-shm-usage&quot;</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">CHROME_ARGS</span><span class="o">=</span><span class="s2">"--no-sandbox --disable-dev-shm-usage"</span>
 </code></pre></div></p>
 <hr />
 <h2 id="advanced-debugging">Advanced Debugging<a class="headerlink" href="#advanced-debugging" title="Permanent link">&para;</a></h2>
@@ -4526,7 +4526,7 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>debug-report<span 
 </code></pre></div>
 <h3 id="manual-agent-testing">Manual Agent Testing<a class="headerlink" href="#manual-agent-testing" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// test-agent.js - Manual agent testing</span>
-<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">&#39;@gadugi/agentic-test&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'@gadugi/agentic-test'</span><span class="p">);</span>
 
 <span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">testAgent</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ElectronUIAgent</span><span class="p">({</span>
@@ -4535,19 +4535,19 @@ npx<span class="w"> </span>gadugi-test<span class="w"> </span>debug-report<span 
 <span class="w">  </span><span class="p">});</span>
 
 <span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Initializing agent...&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Initializing agent...'</span><span class="p">);</span>
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">initialize</span><span class="p">();</span>
 
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Launching application...&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Launching application...'</span><span class="p">);</span>
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">launch</span><span class="p">();</span>
 
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Taking screenshot...&#39;</span><span class="p">);</span>
-<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">&#39;manual-test&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Taking screenshot...'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">screenshot</span><span class="p">(</span><span class="s1">'manual-test'</span><span class="p">);</span>
 
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success!&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Success!'</span><span class="p">);</span>
 
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Agent test failed:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Agent test failed:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">agent</span><span class="p">.</span><span class="nx">cleanup</span><span class="p">();</span>
 <span class="w">  </span><span class="p">}</span>
@@ -4780,10 +4780,10 @@ Brief description of the issue
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
